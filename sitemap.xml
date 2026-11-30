@@ -15,6 +15,11 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://lightingfox.com/case-smart-party-public-service.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
   <!-- 上线更多页面后，按下面格式添加：
   <url>
     <loc>https://lightingfox.com/games/ember-line</loc>

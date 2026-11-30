@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>智慧党建与民生服务 · 项目案例 | Lighting Fox</title>
+<meta name="description" content="曹晓峰的智慧党建与民生服务项目案例：新就业群体服务平台、实名认证、扫码通行、学习任务、驿站导航、诉求反馈与积分激励。">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+  :root {
+    --bg: #0b0e14;
+    --bg-soft: #11151f;
+    --card: rgba(255,255,255,.035);
+    --line: rgba(255,255,255,.09);
+    --text: #e8eaf0;
+    --muted: #9aa3b2;
+    --accent: #ff9e4f;
+    --accent-soft: rgba(255,158,79,.14);
+    --radius: 16px;
+    --max: 1120px;
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(900px 600px at 78% -10%, rgba(255,158,79,.10), transparent 60%),
+      radial-gradient(700px 500px at 10% 110%, rgba(255,158,79,.05), transparent 60%);
+    pointer-events: none;
+    z-index: -1;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { width: min(var(--max), 92vw); margin: 0 auto; }
+  .muted { color: var(--muted); }
+
+  nav {
+    position: sticky; top: 0; z-index: 50;
+    backdrop-filter: blur(14px);
+    background: rgba(11,14,20,.72);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-in { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: .3px; }
+  .brand svg { width: 26px; height: 26px; }
+  .nav-links { display: flex; align-items: center; gap: 26px; font-size: 14px; color: var(--muted); }
+  .nav-links a:hover { color: var(--text); }
+  .lang {
+    border: 1px solid var(--line); background: transparent; color: var(--muted);
+    padding: 5px 12px; border-radius: 999px; font-size: 12px; cursor: pointer;
+    font-family: var(--font); transition: .2s;
+  }
+  .lang:hover { border-color: var(--accent); color: var(--accent); }
+
+  .case-hero { padding: 54px 0 34px; }
+  .eyebrow { color: var(--accent); font-size: 13px; letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 18px; }
+  .case-hero h1 { font-size: clamp(34px, 5.4vw, 54px); line-height: 1.14; letter-spacing: -1px; margin-bottom: 12px; }
+  .case-hero .tagline { font-size: clamp(17px, 2vw, 22px); color: var(--muted); margin-bottom: 28px; }
+  .case-cover {
+    border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
+    background: var(--bg-soft); aspect-ratio: 16/9;
+  }
+  .case-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  section.case-section { padding: 38px 0; border-top: 1px solid var(--line); }
+  .sec-head { margin-bottom: 18px; }
+  .sec-head h2 { font-size: clamp(24px, 3vw, 32px); letter-spacing: -.5px; }
+  .sec-head p { color: var(--muted); margin-top: 8px; }
+  .case-text { color: var(--muted); max-width: 860px; }
+  .duty-list { max-width: 860px; list-style: none; display: grid; gap: 10px; }
+  .duty-list li { color: var(--muted); padding-left: 18px; position: relative; }
+  .duty-list li::before {
+    content: ""; position: absolute; left: 0; top: .75em;
+    width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
+  }
+  .result-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 22px; }
+  .result-item { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+  .result-item strong { display: block; color: var(--accent); font-size: 17px; margin-bottom: 6px; }
+  .result-item span { color: var(--muted); font-size: 14px; }
+
+  .shots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .shot { background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .shot img { width: 100%; display: block; aspect-ratio: 16/9; object-fit: cover; }
+  .shot.mobile img { aspect-ratio: auto; object-fit: contain; background: #05070b; max-height: 560px; }
+  .shot figcaption { padding: 12px 14px; color: var(--muted); font-size: 13px; }
+
+  .pdf-box {
+    background: linear-gradient(180deg, rgba(255,158,79,.08), transparent);
+    border: 1px solid var(--line); border-radius: var(--radius); padding: 26px;
+  }
+  .pdf-box h2 { font-size: 22px; margin-bottom: 8px; }
+  .pdf-box p { color: var(--muted); margin-bottom: 18px; }
+  .cta { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 12px 24px; border-radius: 10px; font-size: 14px; font-weight: 600;
+    transition: transform .2s, background .2s, border-color .2s; cursor: pointer;
+  }
+  .btn-primary { background: var(--accent); color: #141414; }
+  .btn-primary:hover { transform: translateY(-2px); background: #ffb067; }
+  .btn-ghost { border: 1px solid var(--line); color: var(--text); }
+  .btn-ghost:hover { border-color: var(--accent); }
+
+  .note { color: var(--muted); font-size: 13px; margin-top: 14px; }
+  .contact-direct { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); }
+  .contact-link { color: var(--text); border-bottom: 1px solid rgba(255,158,79,.4); padding-bottom: 2px; }
+  .contact-link:hover { color: var(--accent); border-color: var(--accent); }
+
+  footer { padding: 40px 0; }
+  .foot-in { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; color: var(--muted); font-size: 13px; }
+  .foot-in a:hover { color: var(--accent); }
+
+  .reveal { opacity: 0; transform: translateY(18px); transition: .7s ease; }
+  .reveal.show { opacity: 1; transform: none; }
+
+  @media (max-width: 860px) {
+    .nav-links { gap: 14px; }
+    .nav-links a { display: none; }
+    .nav-links a:first-child, .nav-links a:last-of-type { display: inline; }
+    .result-grid { grid-template-columns: 1fr; }
+    .shots { grid-template-columns: 1fr; }
+    .shot.mobile img { max-height: 620px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-in">
+    <div class="brand">
+      <a href="/" aria-label="返回首页">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <defs><linearGradient id="fg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffb567"/><stop offset="1" stop-color="#ff7a2f"/></linearGradient></defs>
+          <path d="M10 8 L24 22 L32 20 L40 22 L54 8 L52 34 Q54 50 32 58 Q10 50 12 34 Z" fill="url(#fg)"/>
+          <path d="M22 36 q4 -5 8 0" stroke="#0b0e14" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M34 36 q4 -5 8 0" stroke="#0b0e14" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M28 45 l4 4 l4 -4" stroke="#0b0e14" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+      <span data-cn="光狐" data-en="Lighting Fox">光狐</span>
+    </div>
+    <div class="nav-links">
+      <a href="/portfolio.html" data-cn="返回作品集" data-en="Back to Portfolio">返回作品集</a>
+      <a href="/portfolio.html#projects" data-cn="代表项目" data-en="Projects">代表项目</a>
+      <a href="/" data-cn="首页" data-en="Home">首页</a>
+      <button class="lang" id="langBtn" data-cn="EN" data-en="中">EN</button>
+    </div>
+  </div>
+</nav>
+
+<header class="case-hero wrap reveal show">
+  <div class="eyebrow" data-cn="CASE STUDY / 项目案例" data-en="CASE STUDY / PROJECT">CASE STUDY / 项目案例</div>
+  <h1 data-cn="智慧党建与民生服务" data-en="Smart Party Building & Public Services">智慧党建与民生服务</h1>
+  <p class="tagline" data-cn="新就业群体服务 · 扫码通行 · 基层治理" data-en="Services for Newly Employed Workers · QR Access · Community Governance">新就业群体服务 · 扫码通行 · 基层治理</p>
+  <div class="case-cover">
+    <img src="/images/smart-party-cover.jpg" alt="智慧党建与民生服务项目封面">
+  </div>
+</header>
+
+<section class="wrap case-section reveal">
+  <div class="sec-head">
+    <h2 data-cn="项目背景" data-en="Background">项目背景</h2>
+  </div>
+  <p class="case-text" data-cn="面向外卖骑手、快递员等新就业群体“进门难”、休息难、诉求反馈不畅等问题，某市级社会工作部门建设数字化服务平台，以移动端连接骑手、社区与服务站点。" data-en="To address access, rest and feedback challenges faced by delivery and courier workers, a municipal social-work authority built a digital service platform connecting workers, communities and service stations through mobile experiences.">面向外卖骑手、快递员等新就业群体“进门难”、休息难、诉求反馈不畅等问题，某市级社会工作部门建设数字化服务平台，以移动端连接骑手、社区与服务站点。</p>
+</section>
+
+<section class="wrap case-section reveal">
+  <div class="sec-head">
+    <h2 data-cn="我的职责" data-en="My Role">我的职责</h2>
+  </div>
+  <ul class="duty-list">
+    <li data-cn="梳理首页、地图、个人中心等核心信息架构" data-en="Defined the core information architecture for home, map and profile">梳理首页、地图、个人中心等核心信息架构</li>
+    <li data-cn="设计实名认证、扫码通行、学习任务与违规提醒流程" data-en="Designed identity verification, QR access, learning tasks and violation reminders">设计实名认证、扫码通行、学习任务与违规提醒流程</li>
+    <li data-cn="规划驿站导航、随手拍反馈、积分明细与诉求入口" data-en="Planned station navigation, photo feedback, reward details and request entries">规划驿站导航、随手拍反馈、积分明细与诉求入口</li>
+    <li data-cn="输出视觉规范、组件状态与完整界面交付" data-en="Delivered visual guidelines, component states and complete UI deliverables">输出视觉规范、组件状态与完整界面交付</li>
+  </ul>
+</section>
+
+<section class="wrap case-section reveal">
+  <div class="sec-head">
+    <h2 data-cn="项目成果" data-en="Outcome">项目成果</h2>
+  </div>
+  <p class="case-text" data-cn="形成覆盖通行、学习、服务、反馈与激励的闭环体验，建立统一的移动端视觉语言和组件状态。" data-en="Created a closed-loop experience across access, learning, services, feedback and rewards, with a unified mobile visual language and component system.">形成覆盖通行、学习、服务、反馈与激励的闭环体验，建立统一的移动端视觉语言和组件状态。</p>
+  <div class="result-grid">
+    <div class="result-item reveal">
+      <strong data-cn="服务闭环" data-en="Service Loop">服务闭环</strong>
+      <span data-cn="连接认证、通行、学习、驿站与反馈" data-en="Connected verification, access, learning, stations and feedback">连接认证、通行、学习、驿站与反馈</span>
+    </div>
+    <div class="result-item reveal">
+      <strong data-cn="统一视觉语言" data-en="Unified Visual Language">统一视觉语言</strong>
+      <span data-cn="建立移动端界面规范与组件状态" data-en="Established mobile UI guidelines and component states">建立移动端界面规范与组件状态</span>
+    </div>
+    <div class="result-item reveal">
+      <strong data-cn="治理参与" data-en="Governance Participation">治理参与</strong>
+      <span data-cn="通过随手拍与积分机制连接社区治理" data-en="Linked community governance through photo reporting and rewards">通过随手拍与积分机制连接社区治理</span>
+    </div>
+  </div>
+</section>
+
+<section class="wrap case-section reveal">
+  <div class="sec-head">
+    <h2 data-cn="关键页面" data-en="Selected Screens">关键页面</h2>
+    <p data-cn="以下页面为公开展示版本，个人信息、具体地址与证件照片已做遮挡处理。" data-en="The following screens are public versions with personal information, specific addresses and ID photos redacted.">以下页面为公开展示版本，个人信息、具体地址与证件照片已做遮挡处理。</p>
+  </div>
+  <div class="shots">
+    <figure class="shot mobile reveal">
+      <img src="/images/smart-party-01.jpg" alt="平台首页">
+      <figcaption data-cn="首页：培训活动、线上课堂、微心愿与小区开放入口" data-en="Home: training, online courses, mini wishes and community access">首页：培训活动、线上课堂、微心愿与小区开放入口</figcaption>
+    </figure>
+    <figure class="shot mobile reveal">
+      <img src="/images/smart-party-02.jpg" alt="学习任务提醒">
+      <figcaption data-cn="地图页：必学视频与通知提醒，完成后开启扫码" data-en="Map: required videos and notices before QR access">地图页：必学视频与通知提醒，完成后开启扫码</figcaption>
+    </figure>
+    <figure class="shot mobile reveal">
+      <img src="/images/smart-party-03.jpg" alt="实名认证提示">
+      <figcaption data-cn="扫码提示：实名认证后方可使用通行功能" data-en="Access prompt: verification required before scanning">扫码提示：实名认证后方可使用通行功能</figcaption>
+    </figure>
+    <figure class="shot mobile reveal">
+      <img src="/images/smart-party-04.jpg" alt="实名认证流程">
+      <figcaption data-cn="实名认证：身份信息与证件上传流程，已脱敏" data-en="Verification: identity and document upload flow, redacted">实名认证：身份信息与证件上传流程，已脱敏</figcaption>
+    </figure>
+    <figure class="shot mobile reveal">
+      <img src="/images/smart-party-05.jpg" alt="个人中心">
+      <figcaption data-cn="个人中心：通行状态、功能入口与记录查询，已脱敏" data-en="Profile: access status, function entries and records, redacted">个人中心：通行状态、功能入口与记录查询，已脱敏</figcaption>
+    </figure>
+    <figure class="shot mobile reveal">
+      <img src="/images/smart-party-06.jpg" alt="违规反馈闭环">
+      <figcaption data-cn="反馈闭环：问题上报、处理状态与结果评价，已脱敏" data-en="Feedback loop: reporting, status and evaluation, redacted">反馈闭环：问题上报、处理状态与结果评价，已脱敏</figcaption>
+    </figure>
+    <figure class="shot mobile reveal">
+      <img src="/images/smart-party-07.jpg" alt="积分明细">
+      <figcaption data-cn="积分明细：随手拍、每日签到与积分兑换记录" data-en="Reward details: photo reports, daily check-ins and redemption">积分明细：随手拍、每日签到与积分兑换记录</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="wrap case-section reveal">
+  <div class="pdf-box">
+    <h2 data-cn="查看完整案例 PDF" data-en="View the Full Case PDF">查看完整案例 PDF</h2>
+    <p data-cn="精选 8 页 PDF，包含封面与 7 张界面截图。" data-en="An 8-page curated PDF with a cover and seven interface screens.">精选 8 页 PDF，包含封面与 7 张界面截图。</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="/files/smart-party-case.pdf" target="_blank" rel="noopener" data-cn="查看 PDF" data-en="View PDF">查看 PDF</a>
+      <a class="btn btn-ghost" href="/files/smart-party-case.pdf" download data-cn="下载 PDF" data-en="Download PDF">下载 PDF</a>
+      <a class="btn btn-ghost" href="/portfolio.html" data-cn="返回作品集" data-en="Back to Portfolio">返回作品集</a>
+    </div>
+    <p class="note" data-cn="公开版本已对个人信息、具体地址与证件照片做遮挡处理。" data-en="The public version redacts personal information, specific addresses and ID photos.">公开版本已对个人信息、具体地址与证件照片做遮挡处理。</p>
+  </div>
+</section>
+
+<section class="wrap case-section reveal">
+  <div class="sec-head">
+    <h2 data-cn="欢迎联系" data-en="Get in Touch">欢迎联系</h2>
+  </div>
+  <div class="contact-direct">
+    <span data-cn="电话：" data-en="Tel:">电话：</span>
+    <a class="contact-link" href="tel:+8613512250490">+86 13512250490</a>
+    <span>·</span>
+    <span data-cn="邮箱：" data-en="Email:">邮箱：</span>
+    <a class="contact-link" href="mailto:dhly2004@gmail.com">dhly2004@gmail.com</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-in">
+    <div>© 2026 Cao Xiaofeng. <span data-cn="保留所有权利。" data-en="All rights reserved.">保留所有权利。</span></div>
+    <div><a href="/portfolio.html" data-cn="设计作品集" data-en="Portfolio">设计作品集</a> · <a href="/" data-cn="光狐首页" data-en="Lighting Fox Home">光狐首页</a></div>
+    <div data-cn="用光和一点点疯狂制作。" data-en="Made with light and a little bit of madness.">用光和一点点疯狂制作。</div>
+  </div>
+</footer>
+
+<script>
+  const btn = document.getElementById('langBtn');
+  btn.addEventListener('click', () => {
+    const toEn = document.documentElement.lang.startsWith('zh');
+    document.documentElement.lang = toEn ? 'en' : 'zh-CN';
+    document.title = toEn ? 'Smart Party Building & Public Services · Case Study | Lighting Fox' : '智慧党建与民生服务 · 项目案例 | Lighting Fox';
+    document.querySelectorAll('[data-cn]').forEach(el => {
+      el.textContent = toEn ? el.dataset.en : el.dataset.cn;
+    });
+  });
+
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); } });
+  }, { threshold: .12 });
+  document.querySelectorAll('.reveal:not(.show)').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
