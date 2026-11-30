@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>展厅设计 · 项目案例 | Lighting Fox</title>
+<meta name="description" content="曹晓峰的展厅设计项目案例：教育主题馆展陈空间视觉方案、主题展墙、互动体验区与汇报设计。">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+  :root {
+    --bg: #0b0e14;
+    --bg-soft: #11151f;
+    --card: rgba(255,255,255,.035);
+    --line: rgba(255,255,255,.09);
+    --text: #e8eaf0;
+    --muted: #9aa3b2;
+    --accent: #ff9e4f;
+    --accent-soft: rgba(255,158,79,.14);
+    --radius: 16px;
+    --max: 1120px;
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(900px 600px at 78% -10%, rgba(255,158,79,.10), transparent 60%),
+      radial-gradient(700px 500px at 10% 110%, rgba(255,158,79,.05), transparent 60%);
+    pointer-events: none;
+    z-index: -1;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { width: min(var(--max), 92vw); margin: 0 auto; }
+  .muted { color: var(--muted); }
+
+  nav {
+    position: sticky; top: 0; z-index: 50;
+    backdrop-filter: blur(14px);
+    background: rgba(11,14,20,.72);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-in { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: .3px; }
+  .brand svg { width: 26px; height: 26px; }
+  .nav-links { display: flex; align-items: center; gap: 26px; font-size: 14px; color: var(--muted); }
+  .nav-links a:hover { color: var(--text); }
+  .lang {
+    border: 1px solid var(--line); background: transparent; color: var(--muted);
+    padding: 5px 12px; border-radius: 999px; font-size: 12px; cursor: pointer;
+    font-family: var(--font); transition: .2s;
+  }
+  .lang:hover { border-color: var(--accent); color: var(--accent); }
+
+  .case-hero { padding: 54px 0 34px; }
+  .eyebrow { color: var(--accent); font-size: 13px; letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 18px; }
+  .case-hero h1 { font-size: clamp(36px, 6vw, 58px); line-height: 1.12; letter-spacing: -1px; margin-bottom: 12px; }
+  .case-hero .tagline { font-size: clamp(17px, 2vw, 22px); color: var(--muted); margin-bottom: 28px; }
+  .case-cover {
+    border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
+    background: var(--bg-soft); aspect-ratio: 16/9;
+  }
+  .case-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  section.case-section { padding: 38px 0; border-top: 1px solid var(--line); }
+  .sec-head { margin-bottom: 18px; }
+  .sec-head h2 { font-size: clamp(24px, 3vw, 32px); letter-spacing: -.5px; }
+  .sec-head p { color: var(--muted); margin-top: 8px; }
+  .case-text { color: var(--muted); max-width: 860px; }
+  .duty-list { max-width: 860px; list-style: none; display: grid; gap: 10px; }
+  .duty-list li {
+    color: var(--muted); padding-left: 18px; position: relative;
+  }
+  .duty-list li::before {
+    content: ""; position: absolute; left: 0; top: .75em;
+    width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
+  }
+  .result-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 22px; }
+  .result-item {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px;
+  }
+  .result-item strong { display: block; color: var(--accent); font-size: 17px; margin-bottom: 6px; }
+  .result-item span { color: var(--muted); font-size: 14px; }
+
+  .shots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .shot {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+  }
+  .shot img { width: 100%; display: block; aspect-ratio: 16/9; object-fit: cover; }
+  .shot figcaption { padding: 12px 14px; color: var(--muted); font-size: 13px; }
+
+  .pdf-box {
+    background: linear-gradient(180deg, rgba(255,158,79,.08), transparent);
+    border: 1px solid var(--line); border-radius: var(--radius); padding: 26px;
+  }
+  .pdf-box h2 { font-size: 22px; margin-bottom: 8px; }
+  .pdf-box p { color: var(--muted); margin-bottom: 18px; }
+  .cta { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 12px 24px; border-radius: 10px; font-size: 14px; font-weight: 600;
+    transition: transform .2s, background .2s, border-color .2s; cursor: pointer;
+  }
+  .btn-primary { background: var(--accent); color: #141414; }
+  .btn-primary:hover { transform: translateY(-2px); background: #ffb067; }
+  .btn-ghost { border: 1px solid var(--line); color: var(--text); }
+  .btn-ghost:hover { border-color: var(--accent); }
+
+  .note { color: var(--muted); font-size: 13px; margin-top: 14px; }
+  .contact-direct { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); }
+  .contact-link { color: var(--text); border-bottom: 1px solid rgba(255,158,79,.4); padding-bottom: 2px; }
+  .contact-link:hover { color: var(--accent); border-color: var(--accent); }
+
+  footer { padding: 40px 0; }
+  .foot-in { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; color: var(--muted); font-size: 13px; }
+  .foot-in a:hover { color: var(--accent); }
+
+  .reveal { opacity: 0; transform: translateY(18px); transition: .7s ease; }
+  .reveal.show { opacity: 1; transform: none; }
+
+  @media (max-width: 860px) {
+    .nav-links { gap: 14px; }
+    .nav-links a { display: none; }
+    .nav-links a:first-child, .nav-links a:last-of-type { display: inline; }
+    .result-grid { grid-template-columns: 1fr; }
+    .shots { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-in">
+    <div class="brand">
+      <a href="/" aria-label="返回首页">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <defs><linearGradient id="fg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffb567"/><stop offset="1" stop-color="#ff7a2f"/></linearGradient></defs>
+          <path d="M10 8 L24 22 L32 20 L40 22 L54 8 L52 34 Q54 50 32 58 Q10 50 12 34 Z" fill="url(#fg)"/>
+          <path d="M22 36 q4 -5 8 0" stroke="#0b0e14" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M34 36 q4 -5 8 0" stroke="#0b0e14" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M28 45 l4 4 l4 -4" stroke="#0b0e14" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+      <span data-cn="光狐" data-en="Lighting Fox">光狐</span>
+    </div>
+    <div class="nav-links">
+      <a href="/portfolio.html" data-cn="返回作品集" data-en="Back to Portfolio">返回作品集</a>
+      <a href="/portfolio.html#projects" data-cn="代表项目" data-en="Projects">代表项目</a>
+      <a href="/" data-cn="首页" data-en="Home">首页</a>
+      <button class="lang" id="langBtn" data-cn="EN" data-en="中">EN</button>
+    </div>
+  </div>
+</nav>
+
+<header class="case-hero wrap reveal show">
+  <div class="eyebrow" data-cn="CASE STUDY / 项目案例" data-en="CASE STUDY / PROJECT">CASE STUDY / 项目案例</div>
+  <h1 data-cn="展厅设计" data-en="Exhibition Design">展厅设计</h1>
+  <p class="tagline" data-cn="教育主题馆 · 展陈空间视觉 · 互动体验规划" data-en="Education Venue · Exhibition Visual System · Interactive Experience">教育主题馆 · 展陈空间视觉 · 互动体验规划</p>
+  <div class="case-cover">
+    <img src="/images/exhibition-design-cover.jpg" alt="展厅设计项目封面">
+  </div>
+</header>
+
+<section class="wrap case-section reveal">
+  <div class="sec-head">
+    <h2 data-cn="项目背景" data-en="Background">项目背景</h2>
+  </div>
+  <p class="case-text" data-cn="面向某教育主题馆的展陈建设需求，围绕主题叙事与参观动线，构建兼具仪式感、沉浸感与信息传达效率的空间体验。" data-en="For an education-themed venue, the exhibition design was developed around thematic storytelling and visitor circulation, creating a spatial experience that balances ceremony, immersion and clarity of communication.">面向某教育主题馆的展陈建设需求，围绕主题叙事与参观动线，构建兼具仪式感、沉浸感与信息传达效率的空间体验。</p>
+</section>
+
+<section class="wrap case-section reveal">
+  <div class="sec-head">
+    <h2 data-cn="我的职责" data-en="My Role">我的职责</h2>
+  </div>
+  <ul class="duty-list">
+    <li data-cn="梳理展厅主题、参观动线与内容层级" data-en="Defined exhibition themes, visitor flow and content hierarchy">梳理展厅主题、参观动线与内容层级</li>
+    <li data-cn="设计主题展墙、浮雕墙、灯箱、展板与视觉物料" data-en="Designed feature walls, relief walls, lightboxes, display panels and visual collateral">设计主题展墙、浮雕墙、灯箱、展板与视觉物料</li>
+    <li data-cn="规划智能讲解、触控屏、电子书与 VR 等互动体验" data-en="Planned interactive experiences including smart guidance, touchscreens, e-books and VR">规划智能讲解、触控屏、电子书与 VR 等互动体验</li>
+    <li data-cn="输出空间效果图、视觉规范与完整汇报方案" data-en="Produced space renderings, visual guidelines and the complete presentation deck">输出空间效果图、视觉规范与完整汇报方案</li>
+  </ul>
+</section>
+
+<section class="wrap case-section reveal">
+  <div class="sec-head">
+    <h2 data-cn="项目成果" data-en="Outcome">项目成果</h2>
+  </div>
+  <p class="case-text" data-cn="形成从空间概念、视觉设计到效果呈现的完整设计汇报，建立统一的展陈视觉语言与互动体验框架。" data-en="Delivered a complete design proposal from spatial concept and visual design to final renderings, establishing a unified exhibition language and interactive experience framework.">形成从空间概念、视觉设计到效果呈现的完整设计汇报，建立统一的展陈视觉语言与互动体验框架。</p>
+  <div class="result-grid">
+    <div class="result-item reveal">
+      <strong data-cn="系统化方案" data-en="Systematic Proposal">系统化方案</strong>
+      <span data-cn="覆盖序厅、主题展厅与尾厅的视觉规划" data-en="Visual planning from entrance hall to closing section">覆盖序厅、主题展厅与尾厅的视觉规划</span>
+    </div>
+    <div class="result-item reveal">
+      <strong data-cn="统一视觉语言" data-en="Unified Visual Language">统一视觉语言</strong>
+      <span data-cn="展墙、灯箱、展板与物料保持一致性" data-en="Consistent walls, lightboxes, panels and collateral">展墙、灯箱、展板与物料保持一致性</span>
+    </div>
+    <div class="result-item reveal">
+      <strong data-cn="互动体验框架" data-en="Interactive Framework">互动体验框架</strong>
+      <span data-cn="整合讲解、触控、电子书与 VR 体验" data-en="Integrated guidance, touchscreen, e-book and VR experiences">整合讲解、触控、电子书与 VR 体验</span>
+    </div>
+  </div>
+</section>
+
+<section class="wrap case-section reveal">
+  <div class="sec-head">
+    <h2 data-cn="关键页面" data-en="Selected Views">关键页面</h2>
+    <p data-cn="以下页面为公开展示版本，已做脱敏处理。" data-en="The following views are public, anonymized selections.">以下页面为公开展示版本，已做脱敏处理。</p>
+  </div>
+  <div class="shots">
+    <figure class="shot reveal">
+      <img src="/images/exhibition-design-01.jpg" alt="展厅入口视觉">
+      <figcaption data-cn="入口形象与主题视觉" data-en="Entrance identity and themed visuals">入口形象与主题视觉</figcaption>
+    </figure>
+    <figure class="shot reveal">
+      <img src="/images/exhibition-design-02.jpg" alt="主题展区效果图">
+      <figcaption data-cn="主题展区空间效果" data-en="Thematic exhibition space">主题展区空间效果</figcaption>
+    </figure>
+    <figure class="shot reveal">
+      <img src="/images/exhibition-design-03.jpg" alt="展厅空间回望">
+      <figcaption data-cn="展墙与顶部装置设计" data-en="Feature walls and ceiling installation">展墙与顶部装置设计</figcaption>
+    </figure>
+    <figure class="shot reveal">
+      <img src="/images/exhibition-design-04.jpg" alt="主题墙设计">
+      <figcaption data-cn="主题墙与视觉符号" data-en="Themed wall and visual symbols">主题墙与视觉符号</figcaption>
+    </figure>
+    <figure class="shot reveal">
+      <img src="/images/exhibition-design-05.jpg" alt="互动体验区">
+      <figcaption data-cn="互动体验区规划" data-en="Interactive experience zone">互动体验区规划</figcaption>
+    </figure>
+    <figure class="shot reveal">
+      <img src="/images/exhibition-design-06.jpg" alt="仪式与留影空间">
+      <figcaption data-cn="仪式与留影空间" data-en="Ceremony and photo space">仪式与留影空间</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="wrap case-section reveal">
+  <div class="pdf-box">
+    <h2 data-cn="查看完整案例 PDF" data-en="View the Full Case PDF">查看完整案例 PDF</h2>
+    <p data-cn="精选 7 页 PDF，包含脱敏封面与 6 个代表页面。" data-en="A 7-page curated PDF with an anonymized cover and six selected views.">精选 7 页 PDF，包含脱敏封面与 6 个代表页面。</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="/files/exhibition-design-case.pdf" target="_blank" rel="noopener" data-cn="查看 PDF" data-en="View PDF">查看 PDF</a>
+      <a class="btn btn-ghost" href="/files/exhibition-design-case.pdf" download data-cn="下载 PDF" data-en="Download PDF">下载 PDF</a>
+      <a class="btn btn-ghost" href="/portfolio.html" data-cn="返回作品集" data-en="Back to Portfolio">返回作品集</a>
+    </div>
+    <p class="note" data-cn="公开版本已排除联系方式页与涉及具体客户名称的页面。" data-en="The public version excludes contact details and pages with specific client names.">公开版本已排除联系方式页与涉及具体客户名称的页面。</p>
+  </div>
+</section>
+
+<section class="wrap case-section reveal">
+  <div class="sec-head">
+    <h2 data-cn="欢迎联系" data-en="Get in Touch">欢迎联系</h2>
+  </div>
+  <div class="contact-direct">
+    <span data-cn="电话：" data-en="Tel:">电话：</span>
+    <a class="contact-link" href="tel:+8613512250490">+86 13512250490</a>
+    <span>·</span>
+    <span data-cn="邮箱：" data-en="Email:">邮箱：</span>
+    <a class="contact-link" href="mailto:dhly2004@gmail.com">dhly2004@gmail.com</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-in">
+    <div>© 2026 Cao Xiaofeng. <span data-cn="保留所有权利。" data-en="All rights reserved.">保留所有权利。</span></div>
+    <div><a href="/portfolio.html" data-cn="设计作品集" data-en="Portfolio">设计作品集</a> · <a href="/" data-cn="光狐首页" data-en="Lighting Fox Home">光狐首页</a></div>
+    <div data-cn="用光和一点点疯狂制作。" data-en="Made with light and a little bit of madness.">用光和一点点疯狂制作。</div>
+  </div>
+</footer>
+
+<script>
+  const btn = document.getElementById('langBtn');
+  btn.addEventListener('click', () => {
+    const toEn = document.documentElement.lang.startsWith('zh');
+    document.documentElement.lang = toEn ? 'en' : 'zh-CN';
+    document.title = toEn ? 'Exhibition Design · Case Study | Lighting Fox' : '展厅设计 · 项目案例 | Lighting Fox';
+    document.querySelectorAll('[data-cn]').forEach(el => {
+      el.textContent = toEn ? el.dataset.en : el.dataset.cn;
+    });
+  });
+
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); } });
+  }, { threshold: .12 });
+  document.querySelectorAll('.reveal:not(.show)').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
