@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>曹晓峰 · 设计作品集 | Lighting Fox</title>
+<meta name="description" content="曹晓峰的设计作品集：UI/UX、B端平台、大屏可视化、3D展厅、品牌包装与AI应用落地。">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+  :root {
+    --bg: #0b0e14;
+    --bg-soft: #11151f;
+    --card: rgba(255,255,255,.035);
+    --line: rgba(255,255,255,.09);
+    --text: #e8eaf0;
+    --muted: #9aa3b2;
+    --accent: #ff9e4f;
+    --accent-soft: rgba(255,158,79,.14);
+    --radius: 16px;
+    --max: 1120px;
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(900px 600px at 78% -10%, rgba(255,158,79,.10), transparent 60%),
+      radial-gradient(700px 500px at 10% 110%, rgba(255,158,79,.05), transparent 60%);
+    pointer-events: none;
+    z-index: -1;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { width: min(var(--max), 92vw); margin: 0 auto; }
+  .muted { color: var(--muted); }
+
+  nav {
+    position: sticky; top: 0; z-index: 50;
+    backdrop-filter: blur(14px);
+    background: rgba(11,14,20,.72);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-in { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: .3px; }
+  .brand svg { width: 26px; height: 26px; }
+  .nav-links { display: flex; align-items: center; gap: 30px; font-size: 14px; color: var(--muted); }
+  .nav-links a:hover { color: var(--text); }
+  .lang {
+    border: 1px solid var(--line); background: transparent; color: var(--muted);
+    padding: 5px 12px; border-radius: 999px; font-size: 12px; cursor: pointer;
+    font-family: var(--font); transition: .2s;
+  }
+  .lang:hover { border-color: var(--accent); color: var(--accent); }
+
+  .hero { padding: 76px 0 46px; }
+  .eyebrow { color: var(--accent); font-size: 13px; letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 18px; }
+  .hero h1 { font-size: clamp(36px, 6vw, 64px); line-height: 1.08; letter-spacing: -1.5px; margin-bottom: 10px; }
+  .hero h1 .en { display: block; font-size: clamp(18px, 2.6vw, 28px); color: var(--muted); letter-spacing: 5px; font-weight: 400; margin-top: 8px; }
+  .tagline { font-size: clamp(18px, 2.2vw, 24px); margin: 22px 0 12px; font-weight: 500; }
+  .hero p.desc { color: var(--muted); max-width: 720px; white-space: pre-line; }
+  .cta { display: flex; gap: 14px; margin-top: 30px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 12px 24px; border-radius: 10px; font-size: 14px; font-weight: 600;
+    transition: transform .2s, background .2s, border-color .2s; cursor: pointer;
+  }
+  .btn-primary { background: var(--accent); color: #141414; }
+  .btn-primary:hover { transform: translateY(-2px); background: #ffb067; }
+  .btn-ghost { border: 1px solid var(--line); color: var(--text); }
+  .btn-ghost:hover { border-color: var(--accent); }
+
+  section { padding: 64px 0; }
+  .sec-head { margin-bottom: 32px; }
+  .sec-head h2 { font-size: clamp(26px, 3.4vw, 38px); letter-spacing: -.5px; }
+  .sec-head p { color: var(--muted); margin-top: 8px; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    overflow: hidden; transition: transform .25s, border-color .25s;
+  }
+  .card:hover { transform: translateY(-5px); border-color: rgba(255,158,79,.45); }
+  .card-cover {
+    aspect-ratio: 16/9; background: linear-gradient(135deg, #1b2130, #2a1c13);
+    position: relative; display: grid; place-items: center; overflow: hidden;
+  }
+  .card-cover::after {
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(120px 80px at 70% 30%, rgba(255,158,79,.28), transparent 70%);
+  }
+  .card-cover span { font-size: 15px; letter-spacing: 2px; color: var(--accent); z-index: 1; }
+  .card-cover img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; z-index: 2; }
+  .card-body { padding: 20px; }
+  .card-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .card h3 { font-size: 19px; }
+  .tag { font-size: 11px; padding: 3px 10px; border-radius: 999px; border: 1px solid rgba(255,158,79,.4); color: var(--accent); white-space: nowrap; }
+  .card p { color: var(--muted); font-size: 14px; margin: 12px 0 14px; }
+  .tags { display: flex; gap: 8px; flex-wrap: wrap; font-size: 11px; color: var(--muted); }
+  .tags i { font-style: normal; border: 1px solid var(--line); padding: 2px 9px; border-radius: 6px; }
+  .card-actions { margin-top: 16px; display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px; }
+  .card-actions a { color: var(--accent); border-bottom: 1px solid rgba(255,158,79,.4); }
+
+  .skills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+  .skills span { border: 1px solid var(--line); border-radius: 8px; padding: 7px 12px; font-size: 13px; color: var(--muted); }
+
+  .links { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .link-box { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+  .link-box h3 { font-size: 17px; margin-bottom: 8px; }
+  .link-box p { color: var(--muted); font-size: 13px; margin-bottom: 12px; }
+  .link-box a { color: var(--accent); word-break: break-all; font-size: 13px; border-bottom: 1px solid rgba(255,158,79,.4); }
+
+  .news { background: linear-gradient(180deg, rgba(255,158,79,.06), transparent); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .news-in { max-width: 720px; margin: 0 auto; text-align: center; }
+  .news h2 { font-size: clamp(26px, 3.4vw, 36px); }
+  .news p { color: var(--muted); margin: 12px 0 24px; white-space: pre-line; }
+  .contact-direct { margin-top: 26px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; font-size: 14px; color: var(--muted); }
+  .contact-link { color: var(--text); border-bottom: 1px solid rgba(255,158,79,.4); padding-bottom: 2px; }
+  .contact-link:hover { color: var(--accent); border-color: var(--accent); }
+
+  footer { padding: 40px 0; }
+  .foot-in { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; color: var(--muted); font-size: 13px; }
+  .foot-in a:hover { color: var(--accent); }
+
+  .reveal { opacity: 0; transform: translateY(18px); transition: .7s ease; }
+  .reveal.show { opacity: 1; transform: none; }
+
+  @media (max-width: 860px) {
+    .grid { grid-template-columns: 1fr; }
+    .links { grid-template-columns: 1fr; }
+    .nav-links { gap: 16px; }
+    .nav-links a { display: none; }
+    .nav-links a:first-child, .nav-links a:last-of-type { display: inline; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-in">
+    <div class="brand">
+      <a href="/" aria-label="返回首页">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <defs><linearGradient id="fg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffb567"/><stop offset="1" stop-color="#ff7a2f"/></linearGradient></defs>
+          <path d="M10 8 L24 22 L32 20 L40 22 L54 8 L52 34 Q54 50 32 58 Q10 50 12 34 Z" fill="url(#fg)"/>
+          <path d="M22 36 q4 -5 8 0" stroke="#0b0e14" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M34 36 q4 -5 8 0" stroke="#0b0e14" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M28 45 l4 4 l4 -4" stroke="#0b0e14" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+      <span data-cn="光狐" data-en="Lighting Fox">光狐</span>
+    </div>
+    <div class="nav-links">
+      <a href="/" data-cn="首页" data-en="Home">首页</a>
+      <a href="#projects" data-cn="项目" data-en="Projects">项目</a>
+      <a href="#links" data-cn="在线预览" data-en="Online">在线预览</a>
+      <a href="#contact" data-cn="联系" data-en="Contact">联系</a>
+      <button class="lang" id="langBtn" data-cn="EN" data-en="中">EN</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero wrap">
+  <div class="reveal show">
+    <div class="eyebrow" data-cn="DESIGN PORTFOLIO" data-en="DESIGN PORTFOLIO">DESIGN PORTFOLIO</div>
+    <h1><span data-cn="曹晓峰" data-en="Cao Xiaofeng">曹晓峰</span><span class="en">CAO XIAOFENG</span></h1>
+    <div class="tagline" data-cn="UI/UX 设计负责人 · B端与可视化 · AI 应用落地" data-en="UI/UX Design Lead · B2B & Visualization · AI Application">UI/UX 设计负责人 · B端与可视化 · AI 应用落地</div>
+    <p class="desc" data-cn="20 年从业背景，覆盖需求调研、原型构建、视觉设计、开发交付与产品培训。服务过能源、金融、港口、电商与消费品客户，擅长把复杂业务变成清晰、可落地的界面体验。" data-en="20 years of professional background across research, prototyping, visual design, delivery and product training. Experienced with energy, finance, port, e-commerce and consumer clients.">20 年从业背景，覆盖需求调研、原型构建、视觉设计、开发交付与产品培训。服务过能源、金融、港口、电商与消费品客户，擅长把复杂业务变成清晰、可落地的界面体验。</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="https://mastergo.com/goto/XWXpOjkm?page_id=30:7076&amp;file=112527828869148" target="_blank" rel="noopener" data-cn="查看在线作品集" data-en="View Online Portfolio">查看在线作品集</a>
+      <a class="btn btn-ghost" href="https://www.figma.com/design/vktOcEmPMsZaLeCGHHLuCv/%E4%BA%91%E5%BA%A6%E7%A7%91%E6%8A%80%E5%AE%98%E7%BD%91?node-id=0-1&amp;t=1xnkGVtBvhD54Mse-1" target="_blank" rel="noopener" data-cn="Figma 版本" data-en="Figma Version">Figma 版本</a>
+      <a class="btn btn-ghost" href="/" data-cn="返回光狐首页" data-en="Back to Lighting Fox">返回光狐首页</a>
+    </div>
+  </div>
+</header>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 data-cn="代表项目" data-en="Selected Projects">代表项目</h2>
+      <p data-cn="以下为节选。完整案例与更多过程稿见在线作品集链接。" data-en="Selected works. Full case studies and process materials are available via the online portfolio links.">以下为节选。完整案例与更多过程稿见在线作品集链接。</p>
+    </div>
+
+    <div class="grid">
+      <article class="card reveal">
+        <div class="card-cover"><span data-cn="01 / B端平台" data-en="01 / B2B PLATFORM">01 / B端平台</span></div>
+        <div class="card-body">
+          <div class="card-top">
+            <h3 data-cn="智能电力物联网平台" data-en="Smart Power IoT Platform">智能电力物联网平台</h3>
+            <span class="tag" data-cn="核心项目" data-en="Key Project">核心项目</span>
+          </div>
+          <p data-cn="面向能源行业客户的物联网平台，负责需求梳理、产品原型、交互界面与交付文档，支撑设计到上线的完整流程。" data-en="IoT platform for an energy-sector client. Responsible for research, prototyping, interaction design and delivery documentation from concept to launch.">面向能源行业客户的物联网平台，负责需求梳理、产品原型、交互界面与交付文档，支撑设计到上线的完整流程。</p>
+          <div class="tags"><i>B端</i><i>大屏</i><i>原型</i><i>交互设计</i></div>
+          <div class="card-actions"><a href="https://mastergo.com/goto/XWXpOjkm?page_id=30:7076&amp;file=112527828869148" target="_blank" rel="noopener" data-cn="查看案例" data-en="View case">查看案例</a></div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-cover" style="background:linear-gradient(135deg,#141d2b,#122622)"><span data-cn="02 / 政企数字化" data-en="02 / ENTERPRISE">02 / 政企数字化</span></div>
+        <div class="card-body">
+          <div class="card-top">
+            <h3 data-cn="智慧党建与民生服务" data-en="Smart Party & Public Services">智慧党建与民生服务</h3>
+            <span class="tag" data-cn="UI设计" data-en="UI Design">UI设计</span>
+          </div>
+          <p data-cn="包含智慧党建系统与民生服务小程序，负责信息架构、界面视觉与多端体验一致性，服务银行与公共服务场景。" data-en="Included a smart party-building system and a public-service mini program. Responsible for information architecture, visual design and cross-platform consistency.">包含智慧党建系统与民生服务小程序，负责信息架构、界面视觉与多端体验一致性，服务银行与公共服务场景。</p>
+          <div class="tags"><i>小程序</i><i>Web</i><i>政企客户</i></div>
+          <div class="card-actions"><a href="https://www.figma.com/design/vktOcEmPMsZaLeCGHHLuCv/%E4%BA%91%E5%BA%A6%E7%A7%91%E6%8A%80%E5%AE%98%E7%BD%91?node-id=0-1&amp;t=1xnkGVtBvhD54Mse-1" target="_blank" rel="noopener" data-cn="查看案例" data-en="View case">查看案例</a></div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-cover" style="background:linear-gradient(135deg,#1c1830,#2b1620)"><span data-cn="03 / 三维可视化" data-en="03 / 3D VISUAL">03 / 三维可视化</span></div>
+        <div class="card-body">
+          <div class="card-top">
+            <h3 data-cn="3D展厅与可视化" data-en="3D Exhibition & Visualization">3D展厅与可视化</h3>
+            <span class="tag" data-cn="空间视觉" data-en="Spatial Visual">空间视觉</span>
+          </div>
+          <p data-cn="负责三维场景、视觉效果、展架灯箱及宣传物料执行，与甲方对接并完成线下空间视觉落地。" data-en="Responsible for 3D scenes, visual effects, display materials and client coordination for offline exhibition spaces.">负责三维场景、视觉效果、展架灯箱及宣传物料执行，与甲方对接并完成线下空间视觉落地。</p>
+          <div class="tags"><i>C4D</i><i>3ds Max</i><i>展馆</i></div>
+          <div class="card-actions"><a href="https://mastergo.com/goto/XWXpOjkm?page_id=30:7076&amp;file=112527828869148" target="_blank" rel="noopener" data-cn="查看案例" data-en="View case">查看案例</a></div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-cover" style="background:linear-gradient(135deg,#15241f,#2b2113)"><span data-cn="04 / 品牌包装" data-en="04 / BRANDING">04 / 品牌包装</span></div>
+        <div class="card-body">
+          <div class="card-top">
+            <h3 data-cn="品牌包装与物料" data-en="Packaging & Brand Collateral">品牌包装与物料</h3>
+            <span class="tag" data-cn="平面设计" data-en="Graphic Design">平面设计</span>
+          </div>
+          <p data-cn="覆盖包装盒、包装袋、电商详情页与品牌周边，统一品牌视觉语言，支撑线上线下一体化呈现。" data-en="Covered boxes, bags, e-commerce pages and brand collateral, unifying visual language across online and offline touchpoints.">覆盖包装盒、包装袋、电商详情页与品牌周边，统一品牌视觉语言，支撑线上线下一体化呈现。</p>
+          <div class="tags"><i>包装</i><i>平面</i><i>印刷物料</i></div>
+          <div class="card-actions"><a href="https://mastergo.com/goto/XWXpOjkm?page_id=30:7076&amp;file=112527828869148" target="_blank" rel="noopener" data-cn="查看案例" data-en="View case">查看案例</a></div>
+        </div>
+      </article>
+    </div>
+
+    <div class="skills reveal">
+      <span>UI/UX</span><span>原型</span><span>大屏可视化</span><span>品牌视觉</span><span>包装设计</span><span>3D展厅</span><span>RAG 知识库</span><span>Dify 工作流</span><span>Photoshop</span><span>Illustrator</span><span>Figma</span><span>C4D</span>
+    </div>
+  </div>
+</section>
+
+<section id="links">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 data-cn="完整作品与下载" data-en="Full Portfolio & Downloads">完整作品与下载</h2>
+      <p data-cn="建议优先使用在线预览；网盘链接作为源文件备份，可能需要登录或提取码。" data-en="Online preview is recommended. Cloud drive links are source backups and may require login or an access code.">建议优先使用在线预览；网盘链接作为源文件备份，可能需要登录或提取码。</p>
+    </div>
+    <div class="links">
+      <div class="link-box reveal">
+        <h3 data-cn="在线作品集 A · MasterGo" data-en="Online Portfolio A · MasterGo">在线作品集 A · MasterGo</h3>
+        <p data-cn="主推荐入口，包含较完整的界面与项目展示。" data-en="Recommended entry with a broader collection of interface and project work.">主推荐入口，包含较完整的界面与项目展示。</p>
+        <a href="https://mastergo.com/goto/XWXpOjkm?page_id=30:7076&amp;file=112527828869148" target="_blank" rel="noopener">https://mastergo.com/goto/XWXpOjkm...</a>
+      </div>
+      <div class="link-box reveal">
+        <h3 data-cn="在线作品集 B · Figma" data-en="Online Portfolio B · Figma">在线作品集 B · Figma</h3>
+        <p data-cn="备用在线预览，适合查看官网与界面设计细节。" data-en="Backup online preview for website and interface details.">备用在线预览，适合查看官网与界面设计细节。</p>
+        <a href="https://www.figma.com/design/vktOcEmPMsZaLeCGHHLuCv/%E4%BA%91%E5%BA%A6%E7%A7%91%E6%8A%80%E5%AE%98%E7%BD%91?node-id=0-1&amp;t=1xnkGVtBvhD54Mse-1" target="_blank" rel="noopener">https://www.figma.com/design/vktOcEmPM...</a>
+      </div>
+      <div class="link-box reveal">
+        <h3 data-cn="备份文件 A" data-en="Backup File A">备份文件 A</h3>
+        <p data-cn="百度网盘，提取码 vkfj。建议确认文件名称后再对外说明。" data-en="Baidu Netdisk, access code vkfj. Confirm the file name before public use.">百度网盘，提取码 vkfj。建议确认文件名称后再对外说明。</p>
+        <a href="https://pan.baidu.com/s/1xC2F4VG9tsE-w4K4DIu2fw?pwd=vkfj" target="_blank" rel="noopener">https://pan.baidu.com/s/1xC2F4VG9tsE-w4K4DIu2fw</a>
+      </div>
+      <div class="link-box reveal">
+        <h3 data-cn="备份文件 B" data-en="Backup File B">备份文件 B</h3>
+        <p data-cn="百度网盘，提取码 7jdq。建议确认文件名称后再对外说明。" data-en="Baidu Netdisk, access code 7jdq. Confirm the file name before public use.">百度网盘，提取码 7jdq。建议确认文件名称后再对外说明。</p>
+        <a href="https://pan.baidu.com/s/1VgfJxa3NloAhNeVAmvpz5A?pwd=7jdq" target="_blank" rel="noopener">https://pan.baidu.com/s/1VgfJxa3NloAhNeVAmvpz5A</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="news" id="contact">
+  <div class="wrap news-in reveal">
+    <h2 data-cn="欢迎联系" data-en="Get in Touch">欢迎联系</h2>
+    <p data-cn="如需完整案例、简历或进一步沟通，请通过以下方式联系。" data-en="For full case studies, a resume, or further discussion, please use the contacts below.">如需完整案例、简历或进一步沟通，请通过以下方式联系。</p>
+    <div class="contact-direct">
+      <span data-cn="电话：" data-en="Tel:">电话：</span>
+      <a class="contact-link" href="tel:+8613512250490">+86 13512250490</a>
+      <span class="contact-sep">·</span>
+      <span data-cn="邮箱：" data-en="Email:">邮箱：</span>
+      <a class="contact-link" href="mailto:dhly2004@gmail.com">dhly2004@gmail.com</a>
+    </div>
+    <div class="cta" style="justify-content:center;margin-top:26px">
+      <a class="btn btn-ghost" href="/" data-cn="返回光狐首页" data-en="Back to Lighting Fox">返回光狐首页</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-in">
+    <div>© 2026 Cao Xiaofeng. <span data-cn="保留所有权利。" data-en="All rights reserved.">保留所有权利。</span></div>
+    <div><a href="/portfolio.html" data-cn="设计作品集" data-en="Portfolio">设计作品集</a> · <a href="/" data-cn="光狐首页" data-en="Lighting Fox Home">光狐首页</a></div>
+    <div data-cn="用光和一点点疯狂制作。" data-en="Made with light and a little bit of madness.">用光和一点点疯狂制作。</div>
+  </div>
+</footer>
+
+<script>
+  const btn = document.getElementById('langBtn');
+  btn.addEventListener('click', () => {
+    const toEn = document.documentElement.lang.startsWith('zh');
+    document.documentElement.lang = toEn ? 'en' : 'zh-CN';
+    document.title = toEn ? 'Cao Xiaofeng · Design Portfolio | Lighting Fox' : '曹晓峰 · 设计作品集 | Lighting Fox';
+    document.querySelectorAll('[data-cn]').forEach(el => {
+      el.textContent = toEn ? el.dataset.en : el.dataset.cn;
+    });
+  });
+
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); } });
+  }, { threshold: .12 });
+  document.querySelectorAll('.reveal:not(.show)').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
