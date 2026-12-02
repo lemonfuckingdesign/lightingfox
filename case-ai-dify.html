@@ -171,7 +171,8 @@
 <section class="wrap case-section reveal">
   <div class="sec-head"><h2 data-cn="实施思路" data-en="Approach">实施思路</h2></div>
   <ul class="duty-list">
-    <li data-cn="梳理业务文档：按门户系统、登录系统、新闻中心、个人中心等模块建立 9 个知识库，收录 10000 余篇文档，完成分段与召回测试" data-en="Organized business documents into 9 knowledge bases covering portal, login, news and personal-center modules, with over 10,000 documents, segmented and tested for retrieval">梳理业务文档：按门户系统、登录系统、新闻中心、个人中心等模块建立 9 个知识库，收录 10000 余篇文档，完成分段与召回测试</li>
+    <li data-cn="搭建文档自动化处理链路：采集并清洗 10000+ 份官网及内部资料，开发 docx 批量转 Markdown 工具，自动分离图片并统一输出格式，为知识库提供标准化语料" data-en="Built an automated document pipeline: collected and cleaned 10,000+ web and internal documents, developed a batch DOCX-to-Markdown tool with automatic image extraction and unified output format to produce standardized corpora">搭建文档自动化处理链路：采集并清洗 10000+ 份官网及内部资料，开发 docx 批量转 Markdown 工具，自动分离图片并统一输出格式，为知识库提供标准化语料</li>
+    <li data-cn="按门户系统、登录系统、新闻中心、个人中心等模块建立 9 个知识库，完成文档分段与召回测试" data-en="Created 9 knowledge bases by module (portal, login, news, personal center), with document segmentation and retrieval testing">按门户系统、登录系统、新闻中心、个人中心等模块建立 9 个知识库，完成文档分段与召回测试</li>
     <li data-cn="设计问题改写节点：把口语化提问转换为更适合检索的表述，提升知识命中率" data-en="Added a query-rewriting node to turn colloquial questions into retrieval-friendly phrasing and improve hit rate">设计问题改写节点：把口语化提问转换为更适合检索的表述，提升知识命中率</li>
     <li data-cn="搭建知识检索与条件分支：按问题类型走不同检索路径，命中后交由大模型生成回答" data-en="Built knowledge retrieval with conditional branching, routing questions to different paths and generating answers via LLM">搭建知识检索与条件分支：按问题类型走不同检索路径，命中后交由大模型生成回答</li>
     <li data-cn="预览验证与迭代：用真实业务问题测试回答效果，持续调整提示词与知识库分段" data-en="Validated with real business questions in preview and iteratively tuned prompts and document segmentation">预览验证与迭代：用真实业务问题测试回答效果，持续调整提示词与知识库分段</li>
@@ -181,7 +182,7 @@
 <section class="wrap case-section reveal">
   <div class="sec-head"><h2 data-cn="落地成果" data-en="Outcome">落地成果</h2></div>
   <div class="result-grid">
-    <div class="result-item reveal"><strong data-cn="9 个知识库" data-en="9 Knowledge Bases">9 个知识库</strong><span data-cn="10000+ 篇文档，按业务模块分类，覆盖核心查询场景" data-en="10,000+ documents classified by business module">10000+ 篇文档，按业务模块分类，覆盖核心查询场景</span></div>
+    <div class="result-item reveal"><strong data-cn="9 个知识库 / 10000+ 文档" data-en="9 Knowledge Bases / 10,000+ Docs">9 个知识库 / 10000+ 文档</strong><span data-cn="自动化采集清洗与 docx 转 md 工具链，按业务模块分类入库" data-en="Automated collection, cleaning and DOCX-to-Markdown pipeline, classified by business module">自动化采集清洗与 docx 转 md 工具链，按业务模块分类入库</span></div>
     <div class="result-item reveal"><strong data-cn="自动化工作流" data-en="Automated Workflow">自动化工作流</strong><span data-cn="问题改写 → 知识检索 → 分支判断 → 大模型应答" data-en="Rewriting → Retrieval → Branching → LLM Answering">问题改写 → 知识检索 → 分支判断 → 大模型应答</span></div>
     <div class="result-item reveal"><strong data-cn="问答验证" data-en="QA Validation">问答验证</strong><span data-cn="预览环境可完成多轮问答与来源追溯" data-en="Multi-turn Q&A with source tracing in preview">预览环境可完成多轮问答与来源追溯</span></div>
   </div>
