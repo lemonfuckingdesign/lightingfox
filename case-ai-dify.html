@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dify 智能客服 · AI 应用案例 | Lighting Fox</title>
+<meta name="description" content="曹晓峰的 Dify 智能客服案例：9 个知识库、10000 余篇文档，问题改写、检索增强与大模型应答工作流。">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+  :root {
+    --bg: #0b0e14;
+    --bg-soft: #11151f;
+    --card: rgba(255,255,255,.035);
+    --line: rgba(255,255,255,.09);
+    --text: #e8eaf0;
+    --muted: #9aa3b2;
+    --accent: #ff9e4f;
+    --accent-soft: rgba(255,158,79,.14);
+    --radius: 16px;
+    --max: 1120px;
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(900px 600px at 78% -10%, rgba(255,158,79,.10), transparent 60%),
+      radial-gradient(700px 500px at 10% 110%, rgba(255,158,79,.05), transparent 60%);
+    pointer-events: none;
+    z-index: -1;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { width: min(var(--max), 92vw); margin: 0 auto; }
+  .muted { color: var(--muted); }
+
+  nav {
+    position: sticky; top: 0; z-index: 50;
+    backdrop-filter: blur(14px);
+    background: rgba(11,14,20,.72);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-in { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: .3px; }
+  .brand svg { width: 26px; height: 26px; }
+  .nav-links { display: flex; align-items: center; gap: 26px; font-size: 14px; color: var(--muted); }
+  .nav-links a:hover { color: var(--text); }
+  .lang {
+    border: 1px solid var(--line); background: transparent; color: var(--muted);
+    padding: 5px 12px; border-radius: 999px; font-size: 12px; cursor: pointer;
+    font-family: var(--font); transition: .2s;
+  }
+  .lang:hover { border-color: var(--accent); color: var(--accent); }
+
+  .case-hero { padding: 54px 0 34px; }
+  .eyebrow { color: var(--accent); font-size: 13px; letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 18px; }
+  .case-hero h1 { font-size: clamp(36px, 6vw, 58px); line-height: 1.12; letter-spacing: -1px; margin-bottom: 12px; }
+  .case-hero .tagline { font-size: clamp(17px, 2vw, 22px); color: var(--muted); margin-bottom: 28px; }
+  .case-cover {
+    border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
+    background: var(--bg-soft); aspect-ratio: 16/9;
+  }
+  .case-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  section.case-section { padding: 38px 0; border-top: 1px solid var(--line); }
+  .sec-head { margin-bottom: 18px; }
+  .sec-head h2 { font-size: clamp(24px, 3vw, 32px); letter-spacing: -.5px; }
+  .sec-head p { color: var(--muted); margin-top: 8px; }
+  .case-text { color: var(--muted); max-width: 880px; }
+  .duty-list { max-width: 880px; list-style: none; display: grid; gap: 10px; }
+  .duty-list li { color: var(--muted); padding-left: 18px; position: relative; }
+  .duty-list li::before {
+    content: ""; position: absolute; left: 0; top: .75em;
+    width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
+  }
+  .result-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 22px; }
+  .result-item { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+  .result-item strong { display: block; color: var(--accent); font-size: 17px; margin-bottom: 6px; }
+  .result-item span { color: var(--muted); font-size: 14px; }
+
+  .shots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; align-items: start; }
+  .shot {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+  }
+  .shot img { width: 100%; display: block; }
+  .shot figcaption { padding: 12px 14px; color: var(--muted); font-size: 13px; }
+
+  .pdf-box {
+    background: linear-gradient(180deg, rgba(255,158,79,.08), transparent);
+    border: 1px solid var(--line); border-radius: var(--radius); padding: 26px;
+  }
+  .pdf-box h2 { font-size: 22px; margin-bottom: 8px; }
+  .pdf-box p { color: var(--muted); margin-bottom: 18px; }
+  .cta { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 12px 24px; border-radius: 10px; font-size: 14px; font-weight: 600;
+    transition: transform .2s, background .2s, border-color .2s; cursor: pointer;
+  }
+  .btn-primary { background: var(--accent); color: #141414; }
+  .btn-primary:hover { transform: translateY(-2px); background: #ffb067; }
+  .btn-ghost { border: 1px solid var(--line); color: var(--text); }
+  .btn-ghost:hover { border-color: var(--accent); }
+
+  .note { color: var(--muted); font-size: 13px; margin-top: 14px; }
+  .contact-direct { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); }
+  .contact-link { color: var(--text); border-bottom: 1px solid rgba(255,158,79,.4); padding-bottom: 2px; }
+  .contact-link:hover { color: var(--accent); border-color: var(--accent); }
+
+  footer { padding: 40px 0; }
+  .foot-in { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; color: var(--muted); font-size: 13px; }
+  .foot-in a:hover { color: var(--accent); }
+
+  .reveal { opacity: 0; transform: translateY(18px); transition: .7s ease; }
+  .reveal.show { opacity: 1; transform: none; }
+
+  @media (max-width: 860px) {
+    .nav-links { gap: 14px; }
+    .nav-links a { display: none; }
+    .nav-links a:first-child, .nav-links a:last-of-type { display: inline; }
+    .result-grid { grid-template-columns: 1fr; }
+    .shots { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap nav-in">
+    <div class="brand">
+      <a href="/" aria-label="返回首页">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <defs><linearGradient id="fg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffb567"/><stop offset="1" stop-color="#ff7a2f"/></linearGradient></defs>
+          <path d="M10 8 L24 22 L32 20 L40 22 L54 8 L52 34 Q54 50 32 58 Q10 50 12 34 Z" fill="url(#fg)"/>
+          <path d="M22 36 q4 -5 8 0" stroke="#0b0e14" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M34 36 q4 -5 8 0" stroke="#0b0e14" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M28 45 l4 4 l4 -4" stroke="#0b0e14" stroke-width="3" fill="none" stroke-linejoin="round"/>
+        </svg>
+      </a>
+      <span data-cn="光狐" data-en="Lighting Fox">光狐</span>
+    </div>
+    <div class="nav-links">
+      <a href="/case-ai-applications.html" data-cn="返回 AI 合集" data-en="Back to AI Cases">返回 AI 合集</a>
+      <a href="/portfolio.html#ai-apps" data-cn="AI 应用" data-en="AI Applications">AI 应用</a>
+      <a href="/" data-cn="首页" data-en="Home">首页</a>
+      <button class="lang" id="langBtn" data-cn="EN" data-en="中">EN</button>
+    </div>
+  </div>
+</nav>
+<header class="case-hero wrap reveal show">
+  <div class="eyebrow" data-cn="AI APPLICATION / 知识库与工作流" data-en="AI APPLICATION / KNOWLEDGE BASE & WORKFLOW">AI APPLICATION / 知识库与工作流</div>
+  <h1 data-cn="Dify 智能客服：知识库与工作流实践" data-en="Dify Smart Customer Service: Knowledge Base & Workflow">Dify 智能客服：知识库与工作流实践</h1>
+  <p class="tagline" data-cn="9 个知识库 · 10000+ 文档 · 检索增强问答" data-en="9 Knowledge Bases · 10,000+ Documents · Retrieval-Augmented QA">9 个知识库 · 10000+ 文档 · 检索增强问答</p>
+  <div class="case-cover"><img src="/images/ai-dify-cover.jpg" alt="Dify 工作流与问答预览封面"></div>
+</header>
+
+<section class="wrap case-section reveal">
+  <div class="sec-head"><h2 data-cn="项目背景" data-en="Background">项目背景</h2></div>
+  <p class="case-text" data-cn="面向党建业务的知识查询场景，用户常需从上万篇制度文档与操作手册中查找答案，人工检索效率低、口径易不一致。本案例用 Dify 搭建智能客服助手，把分散的业务文档整理成可检索的知识库，并通过工作流把「提问 → 理解 → 检索 → 回答」串成自动化流程，让业务人员用自然语言即可获得准确答复。" data-en="In party-affairs knowledge queries, users often had to search through over ten thousand policy documents and manuals, with slow manual lookup and inconsistent answers. This case builds a smart customer service assistant in Dify, organizing scattered documents into searchable knowledge bases and automating the ask-understand-retrieve-answer flow through a workflow, so staff get accurate answers in natural language.">面向党建业务的知识查询场景，用户常需从上万篇制度文档与操作手册中查找答案，人工检索效率低、口径易不一致。本案例用 Dify 搭建智能客服助手，把分散的业务文档整理成可检索的知识库，并通过工作流把「提问 → 理解 → 检索 → 回答」串成自动化流程，让业务人员用自然语言即可获得准确答复。</p>
+</section>
+
+<section class="wrap case-section reveal">
+  <div class="sec-head"><h2 data-cn="实施思路" data-en="Approach">实施思路</h2></div>
+  <ul class="duty-list">
+    <li data-cn="梳理业务文档：按门户系统、登录系统、新闻中心、个人中心等模块建立 9 个知识库，收录 10000 余篇文档，完成分段与召回测试" data-en="Organized business documents into 9 knowledge bases covering portal, login, news and personal-center modules, with over 10,000 documents, segmented and tested for retrieval">梳理业务文档：按门户系统、登录系统、新闻中心、个人中心等模块建立 9 个知识库，收录 10000 余篇文档，完成分段与召回测试</li>
+    <li data-cn="设计问题改写节点：把口语化提问转换为更适合检索的表述，提升知识命中率" data-en="Added a query-rewriting node to turn colloquial questions into retrieval-friendly phrasing and improve hit rate">设计问题改写节点：把口语化提问转换为更适合检索的表述，提升知识命中率</li>
+    <li data-cn="搭建知识检索与条件分支：按问题类型走不同检索路径，命中后交由大模型生成回答" data-en="Built knowledge retrieval with conditional branching, routing questions to different paths and generating answers via LLM">搭建知识检索与条件分支：按问题类型走不同检索路径，命中后交由大模型生成回答</li>
+    <li data-cn="预览验证与迭代：用真实业务问题测试回答效果，持续调整提示词与知识库分段" data-en="Validated with real business questions in preview and iteratively tuned prompts and document segmentation">预览验证与迭代：用真实业务问题测试回答效果，持续调整提示词与知识库分段</li>
+  </ul>
+</section>
+
+<section class="wrap case-section reveal">
+  <div class="sec-head"><h2 data-cn="落地成果" data-en="Outcome">落地成果</h2></div>
+  <div class="result-grid">
+    <div class="result-item reveal"><strong data-cn="9 个知识库" data-en="9 Knowledge Bases">9 个知识库</strong><span data-cn="10000+ 篇文档，按业务模块分类，覆盖核心查询场景" data-en="10,000+ documents classified by business module">10000+ 篇文档，按业务模块分类，覆盖核心查询场景</span></div>
+    <div class="result-item reveal"><strong data-cn="自动化工作流" data-en="Automated Workflow">自动化工作流</strong><span data-cn="问题改写 → 知识检索 → 分支判断 → 大模型应答" data-en="Rewriting → Retrieval → Branching → LLM Answering">问题改写 → 知识检索 → 分支判断 → 大模型应答</span></div>
+    <div class="result-item reveal"><strong data-cn="问答验证" data-en="QA Validation">问答验证</strong><span data-cn="预览环境可完成多轮问答与来源追溯" data-en="Multi-turn Q&A with source tracing in preview">预览环境可完成多轮问答与来源追溯</span></div>
+  </div>
+</section>
+
+<section class="wrap case-section reveal">
+  <div class="sec-head"><h2 data-cn="过程截图" data-en="Process Gallery">过程截图</h2></div>
+  <div class="shots">
+    <figure class="shot reveal"><img src="/images/ai-dify-01.jpg" alt="工作流总览"><figcaption data-cn="01 工作流总览：从问题输入到检索、分支判断与应答输出的完整链路" data-en="01 Workflow overview: full chain from input to retrieval, branching and answer">01 工作流总览：从问题输入到检索、分支判断与应答输出的完整链路</figcaption></figure>
+    <figure class="shot reveal"><img src="/images/ai-dify-02.jpg" alt="节点细节与问答预览"><figcaption data-cn="02 节点细节与问答预览：知识检索增强节点配置，右侧为实际回答效果" data-en="02 Node details and QA preview: retrieval-augmented node setup with live answer">02 节点细节与问答预览：知识检索增强节点配置，右侧为实际回答效果</figcaption></figure>
+    <figure class="shot reveal"><img src="/images/ai-dify-03.jpg" alt="知识库列表"><figcaption data-cn="03 知识库列表：按业务模块建立的 9 个知识库" data-en="03 Knowledge base list: 9 bases organized by business module">03 知识库列表：按业务模块建立的 9 个知识库</figcaption></figure>
+    <figure class="shot reveal"><img src="/images/ai-dify-04.jpg" alt="知识分段与召回测试"><figcaption data-cn="04 知识分段与召回测试：单篇文档的分段结果与命中验证" data-en="04 Segmentation and retrieval test: document chunks and hit validation">04 知识分段与召回测试：单篇文档的分段结果与命中验证</figcaption></figure>
+  </div>
+</section>
+
+<section class="wrap case-section reveal">
+  <div class="pdf-box">
+    <h2 data-cn="继续浏览" data-en="Keep Exploring">继续浏览</h2>
+    <p data-cn="返回 AI 应用合集，查看其他案例；或回到设计作品集首页。" data-en="Back to the AI applications collection, or return to the design portfolio.">返回 AI 应用合集，查看其他案例；或回到设计作品集首页。</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="/case-ai-applications.html" data-cn="返回 AI 应用合集" data-en="Back to AI Cases">返回 AI 应用合集</a>
+      <a class="btn btn-ghost" href="/portfolio.html" data-cn="返回作品集" data-en="Back to Portfolio">返回作品集</a>
+    </div>
+  </div>
+</section>
+<section class="wrap case-section reveal">
+  <div class="sec-head"><h2 data-cn="欢迎联系" data-en="Get in Touch">欢迎联系</h2></div>
+  <div class="contact-direct">
+    <span data-cn="电话：" data-en="Tel:">电话：</span><a class="contact-link" href="tel:+8613512250490">+86 13512250490</a>
+    <span>·</span>
+    <span data-cn="邮箱：" data-en="Email:">邮箱：</span><a class="contact-link" href="mailto:dhly2004@gmail.com">dhly2004@gmail.com</a>
+  </div>
+</section>
+<footer>
+  <div class="wrap foot-in">
+    <div>© 2026 Cao Xiaofeng. <span data-cn="保留所有权利。" data-en="All rights reserved.">保留所有权利。</span></div>
+    <div><a href="/portfolio.html" data-cn="设计作品集" data-en="Portfolio">设计作品集</a> · <a href="/" data-cn="光狐首页" data-en="Lighting Fox Home">光狐首页</a></div>
+    <div data-cn="用光和一点点疯狂制作。" data-en="Made with light and a little bit of madness.">用光和一点点疯狂制作。</div>
+  </div>
+</footer>
+<script>
+  const btn = document.getElementById('langBtn');
+  btn.addEventListener('click', () => {
+    const toEn = document.documentElement.lang.startsWith('zh');
+    document.documentElement.lang = toEn ? 'en' : 'zh-CN';
+    document.title = toEn ? 'Dify Smart Customer Service · AI Case | Lighting Fox' : 'Dify 智能客服 · AI 应用案例 | Lighting Fox';
+    document.querySelectorAll('[data-cn]').forEach(el => {
+      el.textContent = toEn ? el.dataset.en : el.dataset.cn;
+    });
+  });
+
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); } });
+  }, { threshold: .12 });
+  document.querySelectorAll('.reveal:not(.show)').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
