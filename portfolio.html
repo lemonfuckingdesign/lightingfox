@@ -78,6 +78,8 @@
   .btn-primary:hover { transform: translateY(-2px); background: #ffb067; }
   .btn-ghost { border: 1px solid var(--line); color: var(--text); }
   .btn-ghost:hover { border-color: var(--accent); }
+  .btn-disabled { cursor: not-allowed; opacity: .55; }
+  .btn-disabled:hover { transform: none; background: var(--accent); }
 
   section { padding: 64px 0; }
   .sec-head { margin-bottom: 32px; }
@@ -177,7 +179,7 @@
     <div class="tagline" data-cn="UI/UX 设计负责人 · B端与可视化 · AI 应用落地" data-en="UI/UX Design Lead · B2B & Visualization · AI Application">UI/UX 设计负责人 · B端与可视化 · AI 应用落地</div>
     <p class="desc" data-cn="20 年从业背景，覆盖需求调研、原型构建、视觉设计、开发交付与产品培训。服务过能源、金融、港口、电商与消费品客户，擅长把复杂业务变成清晰、可落地的界面体验。" data-en="20 years of professional background across research, prototyping, visual design, delivery and product training. Experienced with energy, finance, port, e-commerce and consumer clients.">20 年从业背景，覆盖需求调研、原型构建、视觉设计、开发交付与产品培训。服务过能源、金融、港口、电商与消费品客户，擅长把复杂业务变成清晰、可落地的界面体验。</p>
     <div class="cta">
-      <a class="btn btn-primary" href="/files/portfolio-complete.pdf" target="_blank" rel="noopener" data-cn="查看作品集 PDF" data-en="View Portfolio PDF">查看作品集 PDF</a>
+      <span class="btn btn-primary btn-disabled" data-cn="作品集更新中" data-en="Portfolio Updating">作品集更新中</span>
       <a class="btn btn-ghost" href="#contact" data-cn="联系我" data-en="Contact Me">联系我</a>
       <a class="btn btn-ghost" href="/" data-cn="返回光狐首页" data-en="Back to Lighting Fox">返回光狐首页</a>
     </div>
