@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>某主题展厅设计 · 项目案例 | Lighting Fox</title>
+<meta name="description" content="曹晓峰的展厅设计项目案例：生态主题展示空间、主题展墙、互动查询与中央沙盘展区的视觉设计。">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+  :root {
+    --bg: #0b0e14;
+    --bg-soft: #11151f;
+    --card: rgba(255,255,255,.035);
+    --line: rgba(255,255,255,.09);
+    --text: #e8eaf0;
+    --muted: #9aa3b2;
+    --accent: #ff9e4f;
+    --accent-soft: rgba(255,158,79,.14);
+    --radius: 16px;
+    --max: 1120px;
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(900px 600px at 78% -10%, rgba(255,158,79,.10), transparent 60%),
+      radial-gradient(700px 500px at 10% 110%, rgba(255,158,79,.05), transparent 60%);
+    pointer-events: none;
+    z-index: -1;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { width: min(var(--max), 92vw); margin: 0 auto; }
+  .muted { color: var(--muted); }
+
+  nav {
+    position: sticky; top: 0; z-index: 50;
+    backdrop-filter: blur(14px);
+    background: rgba(11,14,20,.72);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-in { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: .3px; }
+  .brand svg { width: 26px; height: 26px; }
+  .nav-links { display: flex; align-items: center; gap: 26px; font-size: 14px; color: var(--muted); }
+  .nav-links a:hover { color: var(--text); }
+  .lang {
+    border: 1px solid var(--line); background: transparent; color: var(--muted);
+    padding: 5px 12px; border-radius: 999px; font-size: 12px; cursor: pointer;
+    font-family: var(--font); transition: .2s;
+  }
+  .lang:hover { border-color: var(--accent); color: var(--accent); }
+
+  .case-hero { padding: 54px 0 34px; }
+  .eyebrow { color: var(--accent); font-size: 13px; letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 18px; }
+  .case-hero h1 { font-size: clamp(36px, 6vw, 58px); line-height: 1.12; letter-spacing: -1px; margin-bottom: 12px; }
+  .case-hero .tagline { font-size: clamp(17px, 2vw, 22px); color: var(--muted); margin-bottom: 28px; }
+  .case-cover {
+    border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
+    background: var(--bg-soft); aspect-ratio: 16/9;
+  }
+  .case-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  section.case-section { padding: 38px 0; border-top: 1px solid var(--line); }
+  .sec-head { margin-bottom: 18px; }
+  .sec-head h2 { font-size: clamp(24px, 3vw, 32px); letter-spacing: -.5px; }
+  .sec-head p { color: var(--muted); margin-top: 8px; }
+  .case-text { color: var(--muted); max-width: 860px; }
+  .duty-list { max-width: 860px; list-style: none; display: grid; gap: 10px; }
+  .duty-list li { color: var(--muted); padding-left: 18px; position: relative; }
+  .duty-list li::before {
+    content: ""; position: absolute; left: 0; top: .75em;
+    width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
+  }
+  .result-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 22px; }
+  .result-item { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+  .result-item strong { display: block; color: var(--accent); font-size: 17px; margin-bottom: 6px; }
+  .result-item span { color: var(--muted); font-size: 14px; }
+
+  .shots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .shot { background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .shot img { width: 100%; display: block; aspect-ratio: 16/9; object-fit: cover; }
+  .shot figcaption { padding: 12px 14px; color: var(--muted); font-size: 13px; }
+
+  .next-box {
+    background: linear-gradient(180deg, rgba(255,158,79,.08), transparent);
+    border: 1px solid var(--line); border-radius: var(--radius); padding: 26px;
+  }
+  .next-box h2 { font-size: 22px; margin-bottom: 8px; }
+  .next-box p { color: var(--muted); margin-bottom: 18px; }
+  .cta { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 12px 24px; border-radius: 10px; font-size: 14px; font-weight: 600;
+    transition: transform .2s, background .2s, border-color .2s; cursor: pointer;
+  }
+  .btn-primary { background: var(--accent); color: #141414; }
+  .btn-primary:hover { transform: translateY(-2px); background: #ffb067; }
+  .btn-ghost { border: 1px solid var(--line); color: var(--text); }
+  .btn-ghost:hover { border-color: var(--accent); }
+
+  .contact-direct { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); }
+  .contact-link { color: var(--text); border-bottom: 1px solid rgba(255,158,79,.4); padding-bottom: 2px; }
+  .contact-link:hover { color: var(--accent); border-color: var(--accent); }
+
+  footer { padding: 40px 0; }
+  .foot-in { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; color: var(--muted); font-size: 13px; }
+  .foot-in a:hover { color: var(--accent); }
+
+  .reveal { opacity: 0; transform: translateY(18px); transition: .7s ease; }
+  .reveal.show { opacity: 1; transform: none; }
+
+  @media (max-width: 860px) {
+    .nav-links { gap: 14px; }
+    .nav-links a { display: none; }
+    .nav-links a:first-child, .nav-links a:last-of-type { display: inline; }
+    .result-grid { grid-template-columns: 1fr; }
+    .shots { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-in">
+    <div class="brand">
+      <a href="/" aria-label="返回首页">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <defs><linearGradient id="fg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffb567"/><stop offset="1" stop-color="#ff7a2f"/></linearGradient></defs>
+          <path d="M10 8 L24 22 L32 20 L40 22 L54 8 L52 34 Q54 50 32 58 Q10 50 12 34 Z" fill="url(#fg)"/>
+          <path d="M22 36 q4 -5 8 0" stroke="#0b0e14" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M34 36 q4 -5 8 0" stroke="#0b0e14" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M28 45 l4 4 l4 -4" stroke="#0b0e14" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+      <span data-cn="光狐" data-en="Lighting Fox">光狐</span>
+    </div>
+    <div class="nav-links">
+      <a href="/portfolio.html" data-cn="返回作品集" data-en="Back to Portfolio">返回作品集</a>
+      <a href="/portfolio.html#projects" data-cn="代表项目" data-en="Projects">代表项目</a>
+      <a href="/" data-cn="首页" data-en="Home">首页</a>
+      <button class="lang" id="langBtn" data-cn="EN" data-en="中">EN</button>
+    </div>
+  </div>
+</nav>
+
+<header class="case-hero wrap reveal show">
+  <div class="eyebrow" data-cn="CASE STUDY / 项目案例" data-en="CASE STUDY / PROJECT">CASE STUDY / 项目案例</div>
+  <h1 data-cn="某主题展厅设计" data-en="Themed Exhibition Design">某主题展厅设计</h1>
+  <p class="tagline" data-cn="生态主题 · 展陈空间视觉 · 互动体验规划" data-en="Ecology Theme · Exhibition Visual System · Interactive Experience">生态主题 · 展陈空间视觉 · 互动体验规划</p>
+  <div class="case-cover">
+    <img src="/images/exhibition-hall-cover.jpg" alt="某主题展厅设计项目封面">
+  </div>
+</header>
+
+<section class="wrap case-section reveal">
+  <div class="sec-head">
+    <h2 data-cn="项目背景" data-en="Background">项目背景</h2>
+  </div>
+  <p class="case-text" data-cn="面向某生态主题展示空间的展陈建设需求，围绕区域发展与生态叙事，构建兼具科技感、信息密度与参观舒适度的空间体验，让内容传达与空间氛围相互支撑。" data-en="For an ecology-themed exhibition space, the design was developed around regional development and ecological storytelling, creating an experience that balances a sense of technology, information density and visitor comfort.">面向某生态主题展示空间的展陈建设需求，围绕区域发展与生态叙事，构建兼具科技感、信息密度与参观舒适度的空间体验，让内容传达与空间氛围相互支撑。</p>
+</section>
+
+<section class="wrap case-section reveal">
+  <div class="sec-head">
+    <h2 data-cn="我的职责" data-en="My Role">我的职责</h2>
+  </div>
+  <ul class="duty-list">
+    <li data-cn="梳理展厅主题、内容层级与参观动线，规划序厅、主题展区与中央沙盘展区" data-en="Defined themes, content hierarchy and visitor circulation across the entrance hall, themed zones and central model area">梳理展厅主题、内容层级与参观动线，规划序厅、主题展区与中央沙盘展区</li>
+    <li data-cn="设计主题展墙、图文展板、灯箱与互动查询台，统一白灰主色与绿色点缀的视觉语言" data-en="Designed feature walls, display panels, lightboxes and interactive kiosks with a consistent white-and-grey palette and green accents">设计主题展墙、图文展板、灯箱与互动查询台，统一白灰主色与绿色点缀的视觉语言</li>
+    <li data-cn="规划大屏演示、环形灯带与流线型顶面，强化空间的科技感与向导性" data-en="Planned large-screen displays, ring-shaped lighting and flowing ceiling forms to reinforce technology and wayfinding">规划大屏演示、环形灯带与流线型顶面，强化空间的科技感与向导性</li>
+    <li data-cn="输出整套空间效果图与汇报方案，配合展陈物料的落地执行" data-en="Produced the full set of space renderings and proposal materials, supporting the execution of exhibition collateral">输出整套空间效果图与汇报方案，配合展陈物料的落地执行</li>
+  </ul>
+</section>
+
+<section class="wrap case-section reveal">
+  <div class="sec-head">
+    <h2 data-cn="项目成果" data-en="Outcome">项目成果</h2>
+  </div>
+  <p class="case-text" data-cn="形成从空间概念、视觉系统到效果呈现的完整设计汇报，建立连贯的展陈叙事线与统一的视觉语言。" data-en="Delivered a complete design proposal from spatial concept and visual system to final renderings, establishing a coherent exhibition narrative and a unified visual language.">形成从空间概念、视觉系统到效果呈现的完整设计汇报，建立连贯的展陈叙事线与统一的视觉语言。</p>
+  <div class="result-grid">
+    <div class="result-item reveal">
+      <strong data-cn="连贯叙事" data-en="Coherent Narrative">连贯叙事</strong>
+      <span data-cn="从序厅到主题展区，内容层级清晰递进" data-en="Clear progression from entrance hall to themed zones">从序厅到主题展区，内容层级清晰递进</span>
+    </div>
+    <div class="result-item reveal">
+      <strong data-cn="统一视觉" data-en="Unified Visual System">统一视觉</strong>
+      <span data-cn="展墙、展板与互动界面保持同一套语言" data-en="Walls, panels and interactive interfaces share one visual language">展墙、展板与互动界面保持同一套语言</span>
+    </div>
+    <div class="result-item reveal">
+      <strong data-cn="沉浸体验" data-en="Immersive Experience">沉浸体验</strong>
+      <span data-cn="灯光、大屏与沙盘共同塑造空间氛围" data-en="Lighting, screens and the central model shape the atmosphere">灯光、大屏与沙盘共同塑造空间氛围</span>
+    </div>
+  </div>
+</section>
+
+<section class="wrap case-section reveal">
+  <div class="sec-head">
+    <h2 data-cn="空间效果" data-en="Space Renderings">空间效果</h2>
+    <p data-cn="以下为整套空间效果与设计细节。" data-en="The full set of space renderings and design details follows.">以下为整套空间效果与设计细节。</p>
+  </div>
+  <div class="shots">
+    <figure class="shot reveal">
+      <img src="/images/exhibition-hall-01.jpg" alt="展厅序厅入口形象墙" loading="lazy">
+      <figcaption data-cn="01 · 序厅入口：大面留白与流线型顶面" data-en="01 · Entrance: expansive white wall and flowing ceiling">01 · 序厅入口：大面留白与流线型顶面</figcaption>
+    </figure>
+    <figure class="shot reveal">
+      <img src="/images/exhibition-hall-02.jpg" alt="入口展区与主题墙" loading="lazy">
+      <figcaption data-cn="02 · 入口展区：主题形象与展陈序幕" data-en="02 · Entry zone: themed identity and opening display">02 · 入口展区：主题形象与展陈序幕</figcaption>
+    </figure>
+    <figure class="shot reveal">
+      <img src="/images/exhibition-hall-03.jpg" alt="图文展板与主题墙" loading="lazy">
+      <figcaption data-cn="03 · 主题展墙：图文排版与绿色点缀" data-en="03 · Feature wall: layout and green accents">03 · 主题展墙：图文排版与绿色点缀</figcaption>
+    </figure>
+    <figure class="shot reveal">
+      <img src="/images/exhibition-hall-04.jpg" alt="通道与互动屏" loading="lazy">
+      <figcaption data-cn="04 · 参观通道：展板与互动屏的节奏" data-en="04 · Circulation: rhythm of panels and interactive screens">04 · 参观通道：展板与互动屏的节奏</figcaption>
+    </figure>
+    <figure class="shot reveal">
+      <img src="/images/exhibition-hall-05.jpg" alt="主题展板与展区过渡" loading="lazy">
+      <figcaption data-cn="05 · 主题展板：信息层级与空间留白" data-en="05 · Display panels: information hierarchy and negative space">05 · 主题展板：信息层级与空间留白</figcaption>
+    </figure>
+    <figure class="shot reveal">
+      <img src="/images/exhibition-hall-06.jpg" alt="弧线灯带与休憩区" loading="lazy">
+      <figcaption data-cn="06 · 弧线灯带：顶面造型与休憩区" data-en="06 · Curved lighting: ceiling form and seating area">06 · 弧线灯带：顶面造型与休憩区</figcaption>
+    </figure>
+    <figure class="shot reveal">
+      <img src="/images/exhibition-hall-07.jpg" alt="醒目主题展墙" loading="lazy">
+      <figcaption data-cn="07 · 醒目展墙：视觉焦点与主题表达" data-en="07 · Statement wall: visual focus and theme expression">07 · 醒目展墙：视觉焦点与主题表达</figcaption>
+    </figure>
+    <figure class="shot reveal">
+      <img src="/images/exhibition-hall-08.jpg" alt="展墙与互动查询台" loading="lazy">
+      <figcaption data-cn="08 · 展墙与互动查询台：阅读与操作结合" data-en="08 · Wall and kiosk: combining reading and interaction">08 · 展墙与互动查询台：阅读与操作结合</figcaption>
+    </figure>
+    <figure class="shot reveal">
+      <img src="/images/exhibition-hall-09.jpg" alt="中央沙盘与环形展区" loading="lazy">
+      <figcaption data-cn="09 · 中央沙盘：环形展区与流线引导" data-en="09 · Central model: ring-shaped zone and flowing guidance">09 · 中央沙盘：环形展区与流线引导</figcaption>
+    </figure>
+    <figure class="shot reveal">
+      <img src="/images/exhibition-hall-10.jpg" alt="沙盘全景与弧线展墙" loading="lazy">
+      <figcaption data-cn="10 · 沙盘全景：弧线展墙与空间尺度" data-en="10 · Model overview: curved wall and spatial scale">10 · 沙盘全景：弧线展墙与空间尺度</figcaption>
+    </figure>
+    <figure class="shot reveal">
+      <img src="/images/exhibition-hall-11.jpg" alt="沙盘另一视角" loading="lazy">
+      <figcaption data-cn="11 · 沙盘视角二：柱体与灯带的过渡" data-en="11 · Model view II: columns and light transitions">11 · 沙盘视角二：柱体与灯带的过渡</figcaption>
+    </figure>
+    <figure class="shot reveal">
+      <img src="/images/exhibition-hall-12.jpg" alt="沙盘近景与柱体过渡" loading="lazy">
+      <figcaption data-cn="12 · 沙盘视角三：近景与空间层次" data-en="12 · Model view III: close-up and spatial layers">12 · 沙盘视角三：近景与空间层次</figcaption>
+    </figure>
+    <figure class="shot reveal">
+      <img src="/images/exhibition-hall-13.jpg" alt="图文展板与绿植主题" loading="lazy">
+      <figcaption data-cn="13 · 图文展区：连续展板与主题延续" data-en="13 · Display zone: continuous panels and theme continuity">13 · 图文展区：连续展板与主题延续</figcaption>
+    </figure>
+    <figure class="shot reveal">
+      <img src="/images/exhibition-hall-14.jpg" alt="主展墙与屏幕" loading="lazy">
+      <figcaption data-cn="14 · 主展墙：屏幕与内容排版" data-en="14 · Main wall: screen and content layout">14 · 主展墙：屏幕与内容排版</figcaption>
+    </figure>
+    <figure class="shot reveal">
+      <img src="/images/exhibition-hall-15.jpg" alt="生态主题展区" loading="lazy">
+      <figcaption data-cn="15 · 生态主题展区：大屏与图文叙事" data-en="15 · Ecology zone: large screen and graphic storytelling">15 · 生态主题展区：大屏与图文叙事</figcaption>
+    </figure>
+    <figure class="shot reveal">
+      <img src="/images/exhibition-hall-16.jpg" alt="展区收尾与接待区" loading="lazy">
+      <figcaption data-cn="16 · 空间收尾：展示与接待功能结合" data-en="16 · Closing area: display and reception combined">16 · 空间收尾：展示与接待功能结合</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="wrap case-section reveal">
+  <div class="next-box">
+    <h2 data-cn="查看其他案例" data-en="Explore More Cases">查看其他案例</h2>
+    <p data-cn="返回作品集，查看展厅、民生服务、官网与 AI 应用等更多项目。" data-en="Return to the portfolio to explore exhibition, public service, website and AI application projects.">返回作品集，查看展厅、民生服务、官网与 AI 应用等更多项目。</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="/portfolio.html" data-cn="返回作品集" data-en="Back to Portfolio">返回作品集</a>
+      <a class="btn btn-ghost" href="/case-exhibition-design.html" data-cn="另一个展厅案例" data-en="Another Exhibition Case">另一个展厅案例</a>
+    </div>
+  </div>
+</section>
+
+<section class="wrap case-section reveal">
+  <div class="sec-head">
+    <h2 data-cn="欢迎联系" data-en="Get in Touch">欢迎联系</h2>
+  </div>
+  <div class="contact-direct">
+    <span data-cn="电话：" data-en="Tel:">电话：</span>
+    <a class="contact-link" href="tel:+8613512250490">+86 13512250490</a>
+    <span>·</span>
+    <span data-cn="邮箱：" data-en="Email:">邮箱：</span>
+    <a class="contact-link" href="mailto:dhly2004@gmail.com">dhly2004@gmail.com</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-in">
+    <div>© 2026 Cao Xiaofeng. <span data-cn="保留所有权利。" data-en="All rights reserved.">保留所有权利。</span></div>
+    <div><a href="/portfolio.html" data-cn="设计作品集" data-en="Portfolio">设计作品集</a> · <a href="/" data-cn="光狐首页" data-en="Lighting Fox Home">光狐首页</a></div>
+    <div data-cn="用光和一点点疯狂制作。" data-en="Made with light and a little bit of madness.">用光和一点点疯狂制作。</div>
+  </div>
+</footer>
+
+<script>
+  const btn = document.getElementById('langBtn');
+  btn.addEventListener('click', () => {
+    const toEn = document.documentElement.lang.startsWith('zh');
+    document.documentElement.lang = toEn ? 'en' : 'zh-CN';
+    document.title = toEn ? 'Themed Exhibition Design · Case Study | Lighting Fox' : '某主题展厅设计 · 项目案例 | Lighting Fox';
+    document.querySelectorAll('[data-cn]').forEach(el => {
+      el.textContent = toEn ? el.dataset.en : el.dataset.cn;
+    });
+  });
+
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); } });
+  }, { threshold: .12 });
+  document.querySelectorAll('.reveal:not(.show)').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
