@@ -108,6 +108,41 @@
   .tags { display: flex; gap: 8px; flex-wrap: wrap; font-size: 11px; color: var(--muted); }
   .tags i { font-style: normal; border: 1px solid var(--line); padding: 2px 9px; border-radius: 6px; }
 
+  /* Featured game */
+  .feature {
+    display: grid; grid-template-columns: 1.05fr .95fr;
+    border: 1px solid var(--line); border-radius: var(--radius);
+    overflow: hidden; background: var(--card);
+    transition: border-color .25s;
+  }
+  .feature:hover { border-color: rgba(255,158,79,.35); }
+  .feature-body { padding: 36px 34px; }
+  .feature-body h3 { font-size: 25px; letter-spacing: -.3px; }
+  .feature-body p { color: var(--muted); font-size: 14.5px; margin: 14px 0 16px; max-width: 30em; }
+  .feature-art {
+    position: relative; min-height: 260px; overflow: hidden;
+    border-left: 1px solid var(--line);
+    background:
+      radial-gradient(320px 220px at 58% 46%, rgba(255,158,79,.22), transparent 72%),
+      linear-gradient(160deg, #1b2130, #0b0e14 72%);
+  }
+  .iso {
+    position: absolute; inset: -22%;
+    transform: perspective(560px) rotateX(56deg) rotate(45deg);
+    background-image:
+      repeating-linear-gradient(0deg, rgba(255,190,140,.17) 0 1px, transparent 1px 56px),
+      repeating-linear-gradient(90deg, rgba(255,190,140,.17) 0 1px, transparent 1px 56px);
+    mask-image: radial-gradient(closest-side at 50% 50%, #000 10%, transparent 76%);
+    -webkit-mask-image: radial-gradient(closest-side at 50% 50%, #000 10%, transparent 76%);
+  }
+  .dot {
+    position: absolute; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent); box-shadow: 0 0 14px 3px rgba(255,158,79,.55);
+  }
+  .dot-a { left: 57%; top: 50%; }
+  .dot-b { left: 40%; top: 63%; width: 4px; height: 4px; opacity: .7; }
+  .dot-c { left: 70%; top: 36%; width: 4px; height: 4px; opacity: .55; }
+
   /* About */
   .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
   .about-text p { color: var(--muted); white-space: pre-line; }
@@ -156,6 +191,9 @@
     .hero-art { order: -1; }
     .hero-art svg { width: 240px; }
     .grid { grid-template-columns: 1fr; }
+    .feature { grid-template-columns: 1fr; }
+    .feature-art { order: -1; min-height: 180px; border-left: none; border-bottom: 1px solid var(--line); }
+    .feature-body { padding: 26px 22px; }
     .about-grid { grid-template-columns: 1fr; gap: 30px; }
     .nav-links { gap: 16px; }
     .nav-links a { display: none; }
@@ -179,9 +217,9 @@
     </div>
     <div class="nav-links">
       <a href="#games" data-cn="作品" data-en="Games">作品</a>
+      <a href="#assets" data-cn="素材" data-en="Assets">素材</a>
       <a href="#devlog" data-cn="开发日志" data-en="Devlog">开发日志</a>
       <a href="#about" data-cn="关于" data-en="About">关于</a>
-      <a href="#contact" data-cn="联系" data-en="Contact">联系</a>
       <a href="/portfolio.html" data-cn="设计作品集" data-en="Portfolio">设计作品集</a>
       <button class="lang" id="langBtn" data-cn="EN" data-en="中">EN</button>
     </div>
@@ -221,31 +259,57 @@
   <div class="wrap">
     <div class="sec-head reveal">
       <h2 data-cn="正在创作" data-en="What we're making">正在创作</h2>
-      <p data-cn="每一个想法，都从一句“如果……会怎样”开始。" data-en="Every idea starts with “what if…?”">每一个想法，都从一句"如果……会怎样"开始。</p>
+      <p data-cn="目前只有一个，因为只有一个值得先做。" data-en="Just one — because only one is worth doing first.">目前只有一个，因为只有一个值得先做。</p>
+    </div>
+    <article class="feature reveal">
+      <div class="feature-body">
+        <div class="card-top"><h3 data-cn="余烬防线" data-en="Ember Line">余烬防线</h3><span class="tag" data-cn="开发中" data-en="In Development">开发中</span></div>
+        <p data-cn="一场十分钟的智慧较量。指挥小队、布设防线，在随机战场中找到属于你的制胜组合。" data-en="A ten-minute battle of wits. Command your squad, set the defense, and find your winning combo in a randomized battlefield.">一场十分钟的智慧较量。指挥小队、布设防线，在随机战场中找到属于你的制胜组合。</p>
+        <div class="tags">
+          <i data-cn="战术" data-en="Tactical">战术</i>
+          <i data-cn="Roguelike" data-en="Roguelike">Roguelike</i>
+          <i data-cn="短局" data-en="Short Sessions">短局</i>
+          <i>Godot 4</i>
+          <i data-cn="2.5D 等距" data-en="2.5D Isometric">2.5D 等距</i>
+        </div>
+      </div>
+      <div class="feature-art" aria-hidden="true">
+        <div class="iso"></div>
+        <span class="dot dot-a"></span>
+        <span class="dot dot-b"></span>
+        <span class="dot dot-c"></span>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="assets">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 data-cn="素材与工具" data-en="Assets &amp; Tools">素材与工具</h2>
+      <p data-cn="做游戏时沉淀下来的东西，整理后对外开放。" data-en="What we build for ourselves, packaged for you.">做游戏时沉淀下来的东西，整理后对外开放。</p>
     </div>
     <div class="grid">
       <article class="card reveal">
-        <div class="card-cover"><span>✦</span></div>
         <div class="card-body">
-          <div class="card-top"><h3 data-cn="余烬防线" data-en="Ember Line">余烬防线</h3><span class="tag" data-cn="开发中" data-en="In Development">开发中</span></div>
-          <p data-cn="一场十分钟的智慧较量。指挥小队、布设防线，在随机战场中找到属于你的制胜组合。" data-en="A ten-minute battle of wits. Command your squad, set the defense, and find your winning combo in a randomized battlefield.">一场十分钟的智慧较量。指挥小队、布设防线，在随机战场中找到属于你的制胜组合。</p>
-          <div class="tags"><i data-cn="战术" data-en="Tactical">战术</i><i data-cn="Roguelike" data-en="Roguelike">Roguelike</i><i data-cn="短局" data-en="Short Sessions">短局</i></div>
+          <div class="card-top"><h3 data-cn="等距场景素材包" data-en="Isometric Pack">等距场景素材包</h3><span class="tag" data-cn="即将上线" data-en="Soon">即将上线</span></div>
+          <p data-cn="地形、道路、水面、道具。统一光照方向、透明底、成套系，拿到就能铺场景。" data-en="Terrain, roads, water, props. One light direction, transparent background, built as a set.">地形、道路、水面、道具。统一光照方向、透明底、成套系，拿到就能铺场景。</p>
+          <div class="tags"><i>2.5D</i><i>PNG</i><i>Transparent</i></div>
         </div>
       </article>
       <article class="card reveal">
-        <div class="card-cover" style="background:linear-gradient(135deg,#141d2b,#122622)"><span>◇</span></div>
         <div class="card-body">
-          <div class="card-top"><h3 data-cn="项目代号 B" data-en="Project B">项目代号 B</h3><span class="tag" data-cn="概念阶段" data-en="Concept">概念阶段</span></div>
-          <p data-cn="一句话讲清这个游戏最有趣的地方。这里是留给下一个点子的位置。" data-en="One sentence that captures the fun. This spot is reserved for the next idea.">一句话讲清这个游戏最有趣的地方。这里是留给下一个点子的位置。</p>
-          <div class="tags"><i data-cn="待定" data-en="TBA">待定</i></div>
+          <div class="card-top"><h3 data-cn="Godot 工程模板" data-en="Godot Template">Godot 工程模板</h3><span class="tag" data-cn="即将上线" data-en="Soon">即将上线</span></div>
+          <p data-cn="配好的 TileSet、可用的 Y 排序、镜头拖拽缩放。打开就能跑，省掉两天的调试。" data-en="A wired TileSet, working Y-sort, camera pan and zoom. Open it, press F5.">配好的 TileSet、可用的 Y 排序、镜头拖拽缩放。打开就能跑，省掉两天的调试。</p>
+          <div class="tags"><i>Godot 4</i><i>TileSet</i><i>Y-Sort</i></div>
         </div>
       </article>
       <article class="card reveal">
-        <div class="card-cover" style="background:linear-gradient(135deg,#1c1830,#2b1620)"><span>◈</span></div>
         <div class="card-body">
-          <div class="card-top"><h3 data-cn="项目代号 C" data-en="Project C">项目代号 C</h3><span class="tag" data-cn="已发布" data-en="Released">已发布</span></div>
-          <p data-cn="一句话讲清这个游戏最有趣的地方。替换成你的真实作品介绍即可。" data-en="One sentence about what makes it fun. Replace with your real game.">一句话讲清这个游戏最有趣的地方。替换成你的真实作品介绍即可。</p>
-          <div class="tags"><i data-cn="已发布" data-en="Released">已发布</i></div>
+          <div class="card-top"><h3 data-cn="设计与视觉委托" data-en="Design Work">设计与视觉委托</h3><span class="tag" data-cn="开放中" data-en="Open">开放中</span></div>
+          <p data-cn="游戏 UI、键视觉、宣传物料。独立团队的价格，商业项目的交付标准。" data-en="Game UI, key art, promo assets. Indie pricing, commercial delivery standards.">游戏 UI、键视觉、宣传物料。独立团队的价格，商业项目的交付标准。</p>
+          <div class="tags"><i>UI</i><i>Key Art</i><i>Promo</i></div>
+          <p style="margin:14px 0 0"><a class="contact-link" href="mailto:dhly2004@gmail.com?subject=Design%20enquiry" data-cn="邮件联系" data-en="Get in touch">邮件联系</a></p>
         </div>
       </article>
     </div>
@@ -263,7 +327,7 @@
 每一次按下"开始"，都希望你能感受到那份最初的、单纯的好奇心。</p>
     </div>
     <div class="stats reveal">
-      <div class="stat"><b>3</b><span data-cn="款作品" data-en="Games">款作品</span></div>
+      <div class="stat"><b>1</b><span data-cn="款在研作品" data-en="Game in progress">款在研作品</span></div>
       <div class="stat"><b>1</b><span data-cn="位创作者" data-en="Creator">位创作者</span></div>
       <div class="stat"><b>∞</b><span data-cn="个未完成的点子" data-en="Unfinished Ideas">个未完成的点子</span></div>
     </div>
@@ -277,24 +341,24 @@
       <p data-cn="把过程写下来，让作品被看见之前，先被理解。" data-en="Writing the process down, so the work is understood before it's seen.">把过程写下来，让作品被看见之前，先被理解。</p>
     </div>
     <div class="log-list reveal">
-      <a class="log-item" href="#"><h4 data-cn="为什么我们决定把一局游戏压到十分钟" data-en="Why We Cut Our Matches Down to Ten Minutes">为什么我们决定把一局游戏压到十分钟</h4><time>2026-11-02</time></a>
-      <a class="log-item" href="#"><h4 data-cn="从零搭建一套自动战斗系统" data-en="Building an Auto-Battler System From Scratch">从零搭建一套自动战斗系统</h4><time>2026-10-18</time></a>
-      <a class="log-item" href="#"><h4 data-cn="独立游戏第一年，我们踩过的五个坑" data-en="Five Mistakes in Our First Year of Indie Dev">独立游戏第一年，我们踩过的五个坑</h4><time>2026-09-30</time></a>
+      <div class="log-item"><h4 data-cn="为什么我们决定把一局游戏压到十分钟" data-en="Why We Cut Our Matches Down to Ten Minutes">为什么我们决定把一局游戏压到十分钟</h4><time>2026-11-02</time></div>
+      <div class="log-item"><h4 data-cn="从零搭建一套自动战斗系统" data-en="Building an Auto-Battler System From Scratch">从零搭建一套自动战斗系统</h4><time>2026-10-18</time></div>
+      <div class="log-item"><h4 data-cn="独立游戏第一年，我们踩过的五个坑" data-en="Five Mistakes in Our First Year of Indie Dev">独立游戏第一年，我们踩过的五个坑</h4><time>2026-09-30</time></div>
     </div>
-    <div class="center reveal"><a class="btn btn-ghost" href="#" data-cn="查看全部日志 →" data-en="All posts →">查看全部日志 →</a></div>
+    <div class="center reveal"><span class="btn btn-ghost" data-cn="全文整理中，订阅后第一时间收到" data-en="Full posts coming — subscribe to get them first">全文整理中，订阅后第一时间收到</span></div>
   </div>
 </section>
 
 <section class="news" id="contact">
   <div class="wrap news-in reveal">
     <h2 data-cn="别错过下一次点亮" data-en="Don't miss the next light">别错过下一次点亮</h2>
-    <p data-cn="留下邮箱，新作发布、测试资格和开发日志，第一时间告诉你。&#10;我们只发重要的消息。" data-en="Leave your email. New releases, playtests, and dev notes — straight to your inbox.&#10;Only the good stuff.">留下邮箱，新作发布、测试资格和开发日志，第一时间告诉你。
-我们只发重要的消息。</p>
-    <form onsubmit="event.preventDefault(); this.querySelector('button').textContent = document.documentElement.lang.startsWith('zh') ? '✓ 已订阅（示例）' : '✓ Subscribed (demo)';">
+    <p data-cn="留下邮箱，新作发布、测试资格和素材包上线时通知你。&#10;不做群发，随时可退订。" data-en="New releases, playtests, and asset packs — only when there's something worth saying.&#10;No blasts, unsubscribe anytime.">留下邮箱，新作发布、测试资格和素材包上线时通知你。
+不做群发，随时可退订。</p>
+    <form onsubmit="event.preventDefault(); this.querySelector('button').textContent = document.documentElement.lang.startsWith('zh') ? '✓ 已记录，感谢' : '✓ Noted, thank you';">
       <input type="email" required data-cn-placeholder="你的邮箱地址" data-en-placeholder="Your email address" placeholder="你的邮箱地址" aria-label="Email">
       <button class="btn btn-primary" type="submit" data-cn="订阅更新" data-en="Subscribe">订阅更新</button>
     </form>
-    <div class="helper" data-cn="（示意）已订阅 1,200+ 位玩家 · 随时可退订" data-en="(sample) 1,200+ players subscribed · Unsubscribe anytime">（示意）已订阅 1,200+ 位玩家 · 随时可退订</div>
+    <div class="helper" data-cn="订阅通道正在接，现在也可以直接发邮件给我。" data-en="The list is being set up — you can also just email me directly.">订阅通道正在接，现在也可以直接发邮件给我。</div>
         <div class="contact-direct">
       <span data-cn="电话：" data-en="Tel:">电话：</span>
       <a class="contact-link" href="tel:+8613512250490">+86 13512250490</a>
